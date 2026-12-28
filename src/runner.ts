@@ -216,16 +216,46 @@ export async function trial(
           model,
           stream: false,
           messages,
-          format: z.toJSONSchema(action, { target: "draft-7" }),
+          format: {
+            type: "object",
+            properties: {
+              action: {
+                type: "string",
+                enum: route
+                  ? ["select_skill", "finish"]
+                  : ["select_skill", "read_file", "write_file", "finish"],
+              },
+              id: { type: "string" },
+              path: { type: "string" },
+              content: { type: "string" },
+            },
+            required: ["action"],
+            additionalProperties: false,
+          },
           options: {
             temperature: 0,
             seed: 42,
             num_predict: 1024,
-            num_ctx: 8192,
+            num_ctx: 4096,
           },
         }),
       });
-      if (!res.ok) throw Error("model");
+      if (!res.ok) {
+        const message = await res.text();
+        return result(
+          null,
+          "inference-" +
+            res.status +
+            "-" +
+            (/memory/i.test(message)
+              ? "memory"
+              : /grammar|schema|format/i.test(message)
+                ? "schema"
+                : /runner/i.test(message)
+                  ? "runner"
+                  : "request"),
+        );
+      }
       const data: any = await res.json();
       tokens =
         tokens === null ||
@@ -233,7 +263,21 @@ export async function trial(
         data.prompt_eval_count == null
           ? null
           : tokens + data.eval_count + data.prompt_eval_count;
-      const a = action.parse(JSON.parse(data.message.content));
+      let a: z.infer<typeof action>;
+      try {
+        const x = JSON.parse(data.message.content);
+        a = action.parse(
+          x.action === "finish"
+            ? { action: x.action }
+            : x.action === "select_skill"
+              ? { action: x.action, id: x.id }
+              : x.action === "read_file"
+                ? { action: x.action, path: x.path }
+                : { action: x.action, path: x.path, content: x.content },
+        );
+      } catch {
+        return result(false, "invalid-action");
+      }
       events.push(a.action + ("path" in a ? " " + a.path : ""));
       messages.push({ role: "assistant", content: JSON.stringify(a) });
       if (a.action === "finish") {
@@ -288,7 +332,14 @@ export async function trial(
       });
     }
     return result(false, "budget");
-  } catch {
-    return result(null, "infrastructure");
+  } catch (err) {
+    return result(
+      null,
+      err instanceof Error && err.message === "worker"
+        ? "worker"
+        : err instanceof Error && err.name === "TimeoutError"
+          ? "timeout"
+          : "transport",
+    );
   }
 }
