@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "toolVersion": "0.1.0",
+  "runId": "f319582d-9ae5-4d27-b361-ea22910f2616",
+  "timestamp": "2026-12-28T15:18:50.072Z",
+  "input": {
+    "suiteId": "tasks",
+    "suiteDigest": "3f2b367f97c9ad61975182d532d7d0534a597d5269d20c06ca4b2893482c181c",
+    "baseline": null,
+    "candidate": "133a1047d7c27bedf3607f7b692b940410cc3589f9b61e2a68033111ca023769"
+  },
+  "inputDigest": "435b875ac40d8af7c7675552d15c317779d523064277c7d82025efede7ba6a00",
+  "configurationDigest": "7879cc58d2dd5e4f810996855155936a334eedf47b8ae160783cba5b4427b27f",
+  "mode": "replay",
+  "complete": true,
+  "diagnostics": [
+    "Simulation only. No agent evidence."
+  ],
+  "settings": {
+    "repeat": 1,
+    "agent": "replay",
+    "model": "qwen2.5-coder:3b",
+    "modelDigest": null,
+    "seed": 42,
+    "temperature": 0,
+    "turns": 12,
+    "seconds": 120,
+    "fixtureDigest": "f6a04022c5e0f84a358d233e0d2a66031fdbd021dbd9d1b022b9e8b2b43183fd",
+    "inventoryDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "runtime": "v24.24.0"
+  },
+  "tool": "SkillProof · SIMULATION",
+  "simulation": true,
+  "identity": {
+    "catalogId": "subscription-migration",
+    "sourceDigest": "133a1047d7c27bedf3607f7b692b940410cc3589f9b61e2a68033111ca023769",
+    "bundleDigest": "017998372e654621b2487e6e6a65c6ea254216e899cd0c28b140466d689c7194",
+    "version": "1.0.0"
+  },
+  "pairs": [
+    {
+      "id": "positive-0",
+      "baseline": {
+        "pass": false,
+        "selected": [],
+        "events": [
+          "simulated"
+        ],
+        "ms": 0,
+        "tokens": null
+      },
+      "candidate": {
+        "pass": true,
+        "selected": [
+          "subscription-migration"
+        ],
+        "events": [
+          "simulated"
+        ],
+        "ms": 0,
+        "tokens": null
+      },
+      "category": "gains"
+    },
+    {
+      "id": "positive-1",
+      "baseline": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "simulated"
+        ],
+        "ms": 0,
+        "tokens": null
+      },
+      "candidate": {
+        "pass": false,
+        "selected": [
+          "subscription-migration"
+        ],
+        "events": [
+          "simulated"
+        ],
+        "ms": 0,
+        "tokens": null
+      },
+      "category": "regressions"
+    },
+    {
+      "id": "positive-2",
+      "baseline": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "simulated"
+        ],
+        "ms": 0,
+        "tokens": null
+      },
+      "candidate": {
+        "pass": true,
+        "selected": [
+          "subscription-migration"
+        ],
+        "events": [
+          "simulated"
+        ],
+        "ms": 0,
+        "tokens": null
+      },
+      "category": "retained"
+    },
+    {
+      "id": "positive-3",
+      "baseline": {
+        "pass": false,
+        "selected": [],
+        "events": [
+          "simulated"
+        ],
+        "ms": 0,
+        "tokens": null
+      },
+      "candidate": {
+        "pass": true,
+        "selected": [
+          "subscription-migration"
+        ],
+        "events": [
+          "simulated"
+        ],
+        "ms": 0,
+        "tokens": null
+      },
+      "category": "gains"
+    },
+    {
+      "id": "positive-4",
+      "baseline": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "simulated"
+        ],
+        "ms": 0,
+        "tokens": null
+      },
+      "candidate": {
+        "pass": false,
+        "selected": [
+          "subscription-migration"
+        ],
+        "events": [
+          "simulated"
+        ],
+        "ms": 0,
+        "tokens": null
+      },
+      "category": "regressions"
+    },
+    {
+      "id": "positive-5",
+      "baseline": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "simulated"
+        ],
+        "ms": 0,
+        "tokens": null
+      },
+      "candidate": {
+        "pass": true,
+        "selected": [
+          "subscription-migration"
+        ],
+        "events": [
+          "simulated"
+        ],
+        "ms": 0,
+        "tokens": null
+      },
+      "category": "retained"
+    }
+  ],
+  "counts": {
+    "retained": 2,
+    "gains": 2,
+    "regressions": 2,
+    "persistent": 0,
+    "incomplete": 0,
+    "valid": 6
+  },
+  "disagreement": [],
+  "baseline": 66.66666666666667,
+  "candidate": 66.66666666666667,
+  "delta": 0,
+  "meanTokenDelta": null,
+  "meanMsDelta": 0,
+  "routing": {
+    "correct": 1,
+    "unknown": 0,
+    "wrong": 5,
+    "missed": 0,
+    "falseActivations": 0,
+    "extra": 0,
+    "total": 6,
+    "accuracy": 0.16666666666666666,
+    "wrongRate": 0.8333333333333334
+  },
+  "observations": [
+    {
+      "id": "positive-0",
+      "expected": "subscription-migration",
+      "selected": [
+        "subscription-migration"
+      ]
+    },
+    {
+      "id": "positive-1",
+      "expected": "ui-copy",
+      "selected": [
+        "subscription-migration"
+      ]
+    },
+    {
+      "id": "positive-2",
+      "expected": "date-boundary",
+      "selected": [
+        "subscription-migration"
+      ]
+    },
+    {
+      "id": "positive-3",
+      "expected": "json-sort",
+      "selected": [
+        "subscription-migration"
+      ]
+    },
+    {
+      "id": "positive-4",
+      "expected": "sum-repair",
+      "selected": [
+        "subscription-migration"
+      ]
+    },
+    {
+      "id": "positive-5",
+      "expected": "title-edit",
+      "selected": [
+        "subscription-migration"
+      ]
+    }
+  ]
+}
