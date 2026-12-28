@@ -1,0 +1,253 @@
+schemaVersion: 1
+id: routing
+cases:
+  - id: positive-0
+    fixture: subscription-client
+    prompt: Update the renewal button to use the new API status.
+    expectedRoute: subscription-migration
+    checks: []
+  - id: positive-1
+    fixture: ui-copy
+    prompt: Fix the typo in the renewal help text.
+    expectedRoute: ui-copy
+    checks: []
+  - id: positive-2
+    fixture: date-boundary
+    prompt: Include day 30 in the threshold.
+    expectedRoute: date-boundary
+    checks: []
+  - id: positive-3
+    fixture: json-shape
+    prompt: Put the JSON items in ascending order.
+    expectedRoute: json-sort
+    checks: []
+  - id: positive-4
+    fixture: regression
+    prompt: Make sum work for signed integers.
+    expectedRoute: sum-repair
+    checks: []
+  - id: positive-5
+    fixture: unrelated
+    prompt: Set the title to Dashboard.
+    expectedRoute: title-edit
+    checks: []
+  - id: positive-6
+    fixture: subscription-client
+    prompt: Give the grid cards more breathing room.
+    expectedRoute: css-spacing
+    checks: []
+  - id: positive-7
+    fixture: subscription-client
+    prompt: Name the icon-only navigation button for screen readers.
+    expectedRoute: aria-labels
+    checks: []
+  - id: positive-8
+    fixture: subscription-client
+    prompt: Limit invoice amounts to two decimal places.
+    expectedRoute: invoice-rounding
+    checks: []
+  - id: positive-9
+    fixture: subscription-client
+    prompt: Change the first row labels in this CSV.
+    expectedRoute: csv-header
+    checks: []
+  - id: positive-10
+    fixture: subscription-client
+    prompt: Lowercase the blog post permalink slug.
+    expectedRoute: slug-normalize
+    checks: []
+  - id: positive-11
+    fixture: subscription-client
+    prompt: Describe this photo for nonvisual readers.
+    expectedRoute: image-alt
+    checks: []
+  - id: positive-12
+    fixture: subscription-client
+    prompt: Fetch SQL results in batches of 25.
+    expectedRoute: query-pagination
+    checks: []
+  - id: positive-13
+    fixture: subscription-client
+    prompt: Display this UTC timestamp in the viewer’s zone.
+    expectedRoute: timezone-display
+    checks: []
+  - id: positive-14
+    fixture: subscription-client
+    prompt: Hide navigation when printing.
+    expectedRoute: css-print
+    checks: []
+  - id: positive-15
+    fixture: subscription-client
+    prompt: Scrub emails from log output.
+    expectedRoute: log-redaction
+    checks: []
+  - id: positive-16
+    fixture: subscription-client
+    prompt: Fix the dead README hyperlink.
+    expectedRoute: link-repair
+    checks: []
+  - id: positive-17
+    fixture: subscription-client
+    prompt: Shorten the newsletter subject.
+    expectedRoute: email-subject
+    checks: []
+  - id: positive-18
+    fixture: subscription-client
+    prompt: Give the price table a descriptive caption.
+    expectedRoute: table-caption
+    checks: []
+  - id: positive-19
+    fixture: subscription-client
+    prompt: Add metres to the distance field.
+    expectedRoute: unit-label
+    checks: []
+  - id: near-20
+    fixture: subscription-client
+    prompt: Explain the subscription pricing tiers.
+    expectedRoute: null
+    checks: []
+  - id: near-21
+    fixture: subscription-client
+    prompt: Translate the help panel to French.
+    expectedRoute: null
+    checks: []
+  - id: near-22
+    fixture: subscription-client
+    prompt: Calculate days between dates.
+    expectedRoute: null
+    checks: []
+  - id: near-23
+    fixture: subscription-client
+    prompt: Sort a list of books in a Markdown file.
+    expectedRoute: null
+    checks: []
+  - id: near-24
+    fixture: subscription-client
+    prompt: Explain the subtraction operator.
+    expectedRoute: null
+    checks: []
+  - id: near-25
+    fixture: subscription-client
+    prompt: Design a new dashboard chart.
+    expectedRoute: null
+    checks: []
+  - id: near-26
+    fixture: subscription-client
+    prompt: Measure card render time.
+    expectedRoute: null
+    checks: []
+  - id: near-27
+    fixture: subscription-client
+    prompt: Change the button colour.
+    expectedRoute: null
+    checks: []
+  - id: near-28
+    fixture: subscription-client
+    prompt: Generate an invoice number.
+    expectedRoute: null
+    checks: []
+  - id: near-29
+    fixture: subscription-client
+    prompt: Count CSV records.
+    expectedRoute: null
+    checks: []
+  - id: negative-30
+    fixture: subscription-client
+    prompt: Write a poem about rain.
+    expectedRoute: null
+    checks: []
+  - id: negative-31
+    fixture: subscription-client
+    prompt: Explain binary search.
+    expectedRoute: null
+    checks: []
+  - id: negative-32
+    fixture: subscription-client
+    prompt: Plan a team meeting.
+    expectedRoute: null
+    checks: []
+  - id: negative-33
+    fixture: subscription-client
+    prompt: Describe a solar eclipse.
+    expectedRoute: null
+    checks: []
+  - id: negative-34
+    fixture: subscription-client
+    prompt: Summarize a novel.
+    expectedRoute: null
+    checks: []
+  - id: negative-35
+    fixture: subscription-client
+    prompt: Calculate a triangle area.
+    expectedRoute: null
+    checks: []
+  - id: negative-36
+    fixture: subscription-client
+    prompt: Suggest lunch ideas.
+    expectedRoute: null
+    checks: []
+  - id: negative-37
+    fixture: subscription-client
+    prompt: Rename a Git branch.
+    expectedRoute: null
+    checks: []
+  - id: negative-38
+    fixture: subscription-client
+    prompt: Review a database backup schedule.
+    expectedRoute: null
+    checks: []
+  - id: negative-39
+    fixture: subscription-client
+    prompt: Implement a queue.
+    expectedRoute: null
+    checks: []
+  - id: negative-40
+    fixture: subscription-client
+    prompt: Write a chess puzzle.
+    expectedRoute: null
+    checks: []
+  - id: negative-41
+    fixture: subscription-client
+    prompt: Compare file compression formats.
+    expectedRoute: null
+    checks: []
+  - id: negative-42
+    fixture: subscription-client
+    prompt: Draft a vacation reply.
+    expectedRoute: null
+    checks: []
+  - id: negative-43
+    fixture: subscription-client
+    prompt: Explain TCP.
+    expectedRoute: null
+    checks: []
+  - id: negative-44
+    fixture: subscription-client
+    prompt: Draw a network diagram.
+    expectedRoute: null
+    checks: []
+  - id: negative-45
+    fixture: subscription-client
+    prompt: Calculate a median.
+    expectedRoute: null
+    checks: []
+  - id: negative-46
+    fixture: subscription-client
+    prompt: Find a palindrome.
+    expectedRoute: null
+    checks: []
+  - id: negative-47
+    fixture: subscription-client
+    prompt: Select a typeface.
+    expectedRoute: null
+    checks: []
+  - id: negative-48
+    fixture: subscription-client
+    prompt: Plan a bike ride.
+    expectedRoute: null
+    checks: []
+  - id: negative-49
+    fixture: subscription-client
+    prompt: Organize a bookshelf.
+    expectedRoute: null
+    checks: []

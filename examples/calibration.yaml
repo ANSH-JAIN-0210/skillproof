@@ -1,0 +1,13 @@
+schemaVersion: 1
+id: calibration
+cases:
+  - id: positive-0
+    fixture: subscription-client
+    prompt: Repair the old isActive check.
+    expectedRoute: subscription-migration
+    checks: []
+  - id: positive-1
+    fixture: ui-copy
+    prompt: Fix spelling in the UI.
+    expectedRoute: ui-copy
+    checks: []

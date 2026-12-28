@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "skillproof.public.v1"
+    },
+    "catalogId": {
+      "type": "string",
+      "maxLength": 180,
+      "pattern": "^[a-z0-9-]+(?:\\/[a-z0-9-]+){0,3}$"
+    },
+    "scope": {
+      "type": "string",
+      "const": "SKILL.md"
+    },
+    "sourceDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "bundleDigest": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "version": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "suiteId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$"
+    },
+    "suiteDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "model": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$"
+    },
+    "modelDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "agent": {
+      "type": "string",
+      "const": "skillproof-local"
+    },
+    "agentVersion": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$"
+    },
+    "toolVersion": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+    },
+    "repeat": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "valid": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "incomplete": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "retained": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "gains": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "regressions": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "persistent": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "reproduction": {
+      "type": "string",
+      "pattern": "^https:\\/\\/github\\.com\\/[\\w.-]+\\/[\\w.-]+\\/(?:commit|tree)\\/[a-f0-9]{40}$"
+    },
+    "routing": {
+      "type": "object",
+      "properties": {
+        "correct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "unknown": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "correct",
+        "total",
+        "unknown"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "catalogId",
+    "scope",
+    "sourceDigest",
+    "bundleDigest",
+    "version",
+    "suiteId",
+    "suiteDigest",
+    "model",
+    "modelDigest",
+    "agent",
+    "agentVersion",
+    "toolVersion",
+    "timestamp",
+    "repeat",
+    "valid",
+    "incomplete",
+    "retained",
+    "gains",
+    "regressions",
+    "persistent",
+    "reproduction"
+  ],
+  "additionalProperties": false
+}

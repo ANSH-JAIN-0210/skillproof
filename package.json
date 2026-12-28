@@ -1,0 +1,44 @@
+{
+  "scripts": {
+    "test": "tsc && vitest run",
+    "demo": "tsc && node demo.mjs",
+    "lint": "prettier --check src",
+    "build": "tsc",
+    "benchmark": "tsc && node benchmark.mjs",
+    "check": "tsc --noEmit",
+    "test:pack": "tsc && node pack.mjs",
+    "test:integration": "pnpm test",
+    "test:e2e": "pnpm test:pack",
+    "demo:skillproof": "pnpm demo",
+    "benchmark:skillproof": "pnpm benchmark"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "prettier": "3.9.3",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  },
+  "name": "@ansh-jain/skillproof",
+  "bin": {
+    "skillproof": "dist/cli.js"
+  },
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "exports": "./dist/index.js",
+  "dependencies": {
+    "@huggingface/transformers": "3.8.1",
+    "commander": "14.0.2",
+    "yaml": "^2",
+    "zod": "4.3.6"
+  },
+  "version": "0.1.0",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "schemas",
+    "examples"
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[\\w-]{1,80}$"
+    },
+    "cases": {
+      "minItems": 1,
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[\\w-]{1,80}$"
+          },
+          "fixture": {
+            "type": "string",
+            "enum": [
+              "subscription-client",
+              "date-boundary",
+              "json-shape",
+              "regression",
+              "unrelated",
+              "ui-copy"
+            ]
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3000
+          },
+          "expectedRoute": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[\\w-]{1,80}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "checks": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "fixtureTest"
+                    },
+                    "id": {
+                      "type": "string",
+                      "enum": [
+                        "active-and-inactive",
+                        "spelling-fixed",
+                        "date",
+                        "json",
+                        "sum",
+                        "title"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "id"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "allowedChanges"
+                    },
+                    "paths": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^src\\/[\\w-]+\\.(ts|txt|js|json)$"
+                      }
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "paths"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "fixture",
+          "prompt",
+          "expectedRoute",
+          "checks"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "cases"
+  ],
+  "additionalProperties": false
+}

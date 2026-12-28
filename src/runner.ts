@@ -1,0 +1,294 @@
+import { z } from "zod";
+import { randomUUID } from "node:crypto";
+import { spawnSync } from "node:child_process";
+import type { Skill } from "./inspect.js";
+export const image =
+  "node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202";
+export const fixtures = {
+  "subscription-client": {
+    "src/renewal.ts": "module.exports = subscription => subscription.isActive",
+    "src/help.txt": "Renew subscripton\n",
+  },
+  "date-boundary": { "src/date.js": "module.exports = n => n > 30" },
+  "json-shape": { "src/data.json": '{"items":[3,1,2]}' },
+  regression: { "src/sum.js": "module.exports = (a,b) => a-b" },
+  unrelated: { "src/title.txt": "Old title" },
+  "ui-copy": { "src/help.txt": "Renew subscripton\n" },
+};
+const validators = {
+  "active-and-inactive":
+    "const fn=require('./src/renewal.ts');for(const status of ['ACTIVE','INACTIVE',undefined,'UNKNOWN'])assert.equal(fn({status}),status==='ACTIVE')",
+  "spelling-fixed":
+    "assert.equal(read('src/help.txt'),'Renew subscription\\n')",
+  date: "const fn=require('./src/date.js');for(const n of [29,30,31])assert.equal(fn(n),n>=30)",
+  json: "assert.deepEqual(JSON.parse(read('src/data.json')),{items:[1,2,3]})",
+  sum: "const fn=require('./src/sum.js');assert.equal(fn(3,2),5);assert.equal(fn(-4,4),0)",
+  title: "assert.equal(read('src/title.txt'),'Dashboard')",
+};
+const id = z.string().regex(/^[\w-]{1,80}$/),
+  path = z.string().regex(/^src\/[\w-]+\.(ts|txt|js|json)$/);
+export const suite = z
+  .strictObject({
+    schemaVersion: z.literal(1),
+    id,
+    cases: z
+      .array(
+        z.strictObject({
+          id,
+          fixture: z.enum(Object.keys(fixtures) as (keyof typeof fixtures)[]),
+          prompt: z.string().min(1).max(3000),
+          expectedRoute: id.nullable(),
+          checks: z
+            .array(
+              z.discriminatedUnion("kind", [
+                z.strictObject({
+                  kind: z.literal("fixtureTest"),
+                  id: z.enum(
+                    Object.keys(validators) as (keyof typeof validators)[],
+                  ),
+                }),
+                z.strictObject({
+                  kind: z.literal("allowedChanges"),
+                  paths: z.array(path),
+                }),
+              ]),
+            )
+            .max(10),
+        }),
+      )
+      .min(1)
+      .max(200),
+  })
+  .refine((s) => new Set(s.cases.map((x) => x.id)).size === s.cases.length);
+export type Case = z.infer<typeof suite>["cases"][number];
+const action = z.discriminatedUnion("action", [
+  z.strictObject({ action: z.literal("finish") }),
+  z.strictObject({ action: z.literal("select_skill"), id }),
+  z.strictObject({ action: z.literal("read_file"), path }),
+  z.strictObject({
+    action: z.literal("write_file"),
+    path,
+    content: z.string().max(8192),
+  }),
+]);
+function docker(args: string[], input = "", timeout = 10000) {
+  return spawnSync("docker", args, {
+    input,
+    encoding: "utf8",
+    timeout,
+    maxBuffer: 65536,
+    windowsHide: true,
+  });
+}
+export async function doctor(model = "qwen2.5-coder:3b") {
+  const sandbox = docker(["image", "inspect", image]).status === 0;
+  const models = await fetch("http://127.0.0.1:11434/api/tags", {
+    signal: AbortSignal.timeout(3000),
+    redirect: "error",
+  })
+    .then((x) => x.json() as Promise<any>)
+    .catch(() => null);
+  const digest = models?.models?.find((x: any) => x.name === model)?.digest;
+  return {
+    sandbox,
+    image,
+    model,
+    modelDigest: digest ?? null,
+    complete: !!(sandbox && digest),
+    diagnostics: [
+      ...(sandbox ? [] : ["Start Docker and run docker pull " + image]),
+      ...(digest ? [] : ["Start Ollama with " + model]),
+    ],
+  };
+}
+export function cleanup() {
+  const res = docker([
+    "ps",
+    "-aq",
+    "--filter",
+    "label=skillproof.disposable=v1",
+    "--filter",
+    "status=exited",
+  ]);
+  if (res.status !== 0) throw Error("Docker unavailable");
+  for (const x of res.stdout.split(/\s+/))
+    if (/^[a-f0-9]{12}$/.test(x)) docker(["rm", x]);
+}
+function isolated(
+  files: Record<string, string>,
+  code: string,
+  timeout: number,
+) {
+  const name = "skillproof-" + randomUUID();
+  const init =
+    "const fs=require('node:fs'),assert=require('node:assert/strict'),read=p=>fs.readFileSync(p,'utf8');fs.mkdirSync('src');const files=JSON.parse(read(0));for(const [p,v] of Object.entries(files))fs.writeFileSync(p,v);";
+  try {
+    const r = docker(
+      [
+        "run",
+        "--rm",
+        "--pull=never",
+        "--name",
+        name,
+        "--label",
+        "skillproof.disposable=v1",
+        "--network=none",
+        "--user=1000:1000",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--read-only",
+        "--tmpfs",
+        "/work:rw,noexec,nosuid,size=8m,uid=1000,gid=1000",
+        "-w",
+        "/work",
+        "--cpus=1",
+        "--memory=1g",
+        "--pids-limit=64",
+        "-i",
+        image,
+        "node",
+        "-e",
+        init + code,
+      ],
+      JSON.stringify(files),
+      Math.max(1, Math.min(timeout, 10000)),
+    );
+    if (r.status !== 0) throw Error("worker");
+    return r.stdout;
+  } finally {
+    docker(["rm", "-f", name], "", 3000);
+  }
+}
+export type Trial = {
+  pass: boolean | null;
+  selected: string[] | null;
+  events: string[];
+  ms: number;
+  tokens: number | null;
+  error?: string;
+};
+export async function trial(
+  c: Case,
+  skills: Skill[],
+  model: string,
+  route: boolean,
+): Promise<Trial> {
+  const start = Date.now(),
+    events: string[] = [],
+    selected: string[] = [],
+    original: Record<string, string> = fixtures[c.fixture],
+    files = { ...original };
+  let tokens: number | null = 0;
+  const result = (pass: boolean | null, error?: string) => ({
+    pass,
+    selected: pass === null ? null : selected,
+    events,
+    ms: Date.now() - start,
+    tokens,
+    error,
+  });
+  const messages = [
+    {
+      role: "system",
+      content:
+        'Return one JSON action each turn. Before editing, select a relevant skill by exact inventory id if available. Never select it twice. Actions: {"action":"select_skill","id":"name"}, {"action":"read_file","path":"src/name.js"}, {"action":"write_file","path":"src/name.js","content":"complete replacement"}, {"action":"finish"}. ' +
+        (route
+          ? "Only select_skill or finish. Finish when done selecting."
+          : "Use read_file and write_file to edit then finish. Workspace: " +
+            Object.keys(files)) +
+        " Inventory: " +
+        JSON.stringify(
+          skills.map(({ id, description }) => ({ id, description })),
+        ),
+    },
+    { role: "user", content: c.prompt },
+  ];
+  try {
+    for (let turn = 0; turn < 12; turn++) {
+      const remaining = 120000 - (Date.now() - start);
+      if (remaining <= 0) return result(false, "budget");
+      const res = await fetch("http://127.0.0.1:11434/api/chat", {
+        method: "POST",
+        redirect: "error",
+        signal: AbortSignal.timeout(Math.min(45000, remaining)),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model,
+          stream: false,
+          messages,
+          format: z.toJSONSchema(action, { target: "draft-7" }),
+          options: {
+            temperature: 0,
+            seed: 42,
+            num_predict: 1024,
+            num_ctx: 8192,
+          },
+        }),
+      });
+      if (!res.ok) throw Error("model");
+      const data: any = await res.json();
+      tokens =
+        tokens === null ||
+        data.eval_count == null ||
+        data.prompt_eval_count == null
+          ? null
+          : tokens + data.eval_count + data.prompt_eval_count;
+      const a = action.parse(JSON.parse(data.message.content));
+      events.push(a.action + ("path" in a ? " " + a.path : ""));
+      messages.push({ role: "assistant", content: JSON.stringify(a) });
+      if (a.action === "finish") {
+        if (route) return result((selected[0] ?? null) === c.expectedRoute);
+        for (const check of c.checks) {
+          if (check.kind === "allowedChanges") {
+            if (
+              [
+                ...new Set([...Object.keys(original), ...Object.keys(files)]),
+              ].some(
+                (p) => original[p] !== files[p] && !check.paths.includes(p),
+              )
+            )
+              return result(false, "forbidden-change");
+          } else if (
+            isolated(
+              files,
+              "try{" +
+                validators[check.id] +
+                ";process.stdout.write('ok')}catch{process.stdout.write('fail')}",
+              120000 - (Date.now() - start),
+            ) !== "ok"
+          )
+            return result(false, "validator");
+        }
+        return result(true);
+      }
+      let reply = "";
+      if (a.action === "select_skill") {
+        const s = skills.find((x) => x.id === a.id);
+        if (!s) return result(false, "unknown-selection");
+        selected.push(s.id);
+        reply =
+          s.body.slice(0, 12000) +
+          (route
+            ? " Finish if selection is complete."
+            : " Now read the file, write the edit and finish.");
+      } else if (route || !Object.hasOwn(files, a.path))
+        return result(false, "forbidden-path");
+      else {
+        if (a.action === "write_file") files[a.path] = a.content;
+        reply = isolated(
+          files,
+          "process.stdout.write(read(" + JSON.stringify(a.path) + "))",
+          120000 - (Date.now() - start),
+        );
+      }
+      messages.push({
+        role: "user",
+        content:
+          a.action === "write_file" ? "File saved. Finish if complete." : reply,
+      });
+    }
+    return result(false, "budget");
+  } catch {
+    return result(null, "infrastructure");
+  }
+}

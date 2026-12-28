@@ -1,0 +1,63 @@
+schemaVersion: 1
+id: tasks
+cases:
+  - id: positive-0
+    fixture: subscription-client
+    prompt: Update the renewal button to use the new API status.
+    expectedRoute: subscription-migration
+    checks:
+      - kind: fixtureTest
+        id: active-and-inactive
+      - kind: allowedChanges
+        paths:
+          - src/renewal.ts
+  - id: positive-1
+    fixture: ui-copy
+    prompt: Fix the typo in the renewal help text.
+    expectedRoute: ui-copy
+    checks:
+      - kind: fixtureTest
+        id: spelling-fixed
+      - kind: allowedChanges
+        paths:
+          - src/help.txt
+  - id: positive-2
+    fixture: date-boundary
+    prompt: Include day 30 in the threshold.
+    expectedRoute: date-boundary
+    checks:
+      - kind: fixtureTest
+        id: date
+      - kind: allowedChanges
+        paths:
+          - src/date.js
+  - id: positive-3
+    fixture: json-shape
+    prompt: Put the JSON items in ascending order.
+    expectedRoute: json-sort
+    checks:
+      - kind: fixtureTest
+        id: json
+      - kind: allowedChanges
+        paths:
+          - src/data.json
+  - id: positive-4
+    fixture: regression
+    prompt: Make sum work for signed integers.
+    expectedRoute: sum-repair
+    checks:
+      - kind: fixtureTest
+        id: sum
+      - kind: allowedChanges
+        paths:
+          - src/sum.js
+  - id: positive-5
+    fixture: unrelated
+    prompt: Set the title to Dashboard.
+    expectedRoute: title-edit
+    checks:
+      - kind: fixtureTest
+        id: title
+      - kind: allowedChanges
+        paths:
+          - src/title.txt
