@@ -1,0 +1,57 @@
+{
+  "suite": "routing",
+  "model": "qwen2.5-coder:3b",
+  "modelDigest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+  "repeat": 3,
+  "cases": 50,
+  "runs": [
+    {
+      "repeat": 1,
+      "correct": 46,
+      "unknown": 0,
+      "wrong": 0,
+      "missed": 2,
+      "falseActivations": 2,
+      "extra": 0,
+      "total": 50,
+      "accuracy": 0.92,
+      "wrongRate": 0
+    },
+    {
+      "repeat": 2,
+      "correct": 46,
+      "unknown": 0,
+      "wrong": 0,
+      "missed": 2,
+      "falseActivations": 2,
+      "extra": 0,
+      "total": 50,
+      "accuracy": 0.92,
+      "wrongRate": 0
+    },
+    {
+      "repeat": 3,
+      "correct": 46,
+      "unknown": 0,
+      "wrong": 0,
+      "missed": 2,
+      "falseActivations": 2,
+      "extra": 0,
+      "total": 50,
+      "accuracy": 0.92,
+      "wrongRate": 0
+    }
+  ],
+  "selectionDisagreement": [],
+  "totals": {
+    "correct": 138,
+    "unknown": 0,
+    "wrong": 0,
+    "missed": 6,
+    "falseActivations": 6,
+    "extra": 0,
+    "total": 150,
+    "accuracy": 0.92,
+    "wrongRate": 0
+  }
+}

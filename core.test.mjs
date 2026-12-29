@@ -222,3 +222,33 @@ test("declining a skill gives the editor the exact baseline context", async () =
     mock.mockRestore();
   }
 });
+import { reportSchema } from "./dist/index.js";
+import { summarize } from "./summarize.mjs";
+test("repeat summaries check the observed denominator and case identity", async () => {
+  const report = await evaluateSuite({
+    suite: "examples/tasks.yaml",
+    candidate,
+    repeat: 3,
+    agent: "replay",
+  });
+  expect(reportSchema.safeParse(report).success).toBe(true);
+  expect(() => summarize(report)).toThrow();
+  report.simulation = false;
+  report.settings.agent = report.mode = "skillproof-local";
+  report.settings.modelDigest = "a".repeat(64);
+  const summary = summarize(report);
+  expect(summary.runs.map((x) => x.counts.valid)).toEqual([6, 6, 6]);
+  expect(summary.totals.valid).toBe(18);
+  report.observations[6].id = "different";
+  expect(() => summarize(report)).toThrow();
+});
+test("report validation rejects a broken routing denominator", async () => {
+  const report = await evaluateSuite({
+    suite: "examples/routing.yaml",
+    route: true,
+    agent: "replay",
+  });
+  expect(reportSchema.safeParse(report).success).toBe(true);
+  report.routing.total++;
+  expect(reportSchema.safeParse(report).success).toBe(false);
+});

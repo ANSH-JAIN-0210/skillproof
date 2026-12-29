@@ -3,7 +3,12 @@ import { Command } from "commander";
 import { fileURLToPath } from "node:url";
 import { writeFileSync } from "node:fs";
 import { command, output, run, read, Invalid } from "./common.js";
-import { evaluateSuite, inspectSkill, exportPublicReport } from "./index.js";
+import {
+  evaluateSuite,
+  inspectSkill,
+  exportPublicReport,
+  reportSchema,
+} from "./index.js";
 import { doctor, cleanup } from "./runner.js";
 import { prepare } from "./model.js";
 const cli = new Command("skillproof");
@@ -67,6 +72,7 @@ command(cli.command("report <file>")).action((p, o) => {
   const r = JSON.parse(read(p));
   if (r.schemaVersion !== 1 || !r.tool?.startsWith("SkillProof"))
     throw new Invalid("Invalid report");
+  if (r.pairs) reportSchema.parse(r);
   output(r, o);
 });
 command(cli.command("export <file>"))

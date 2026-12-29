@@ -3,6 +3,8 @@ import { inventory, loadSkill, yaml } from "./inspect.js";
 import { suite, doctor, trial, fixtures, image, type Trial } from "./runner.js";
 import { read, envelope, hash, Invalid } from "./common.js";
 import { publicReport } from "./public.js";
+import { reportSchema } from "./report.js";
+export { reportSchema, type EvaluationReport } from "./report.js";
 export * from "./inspect.js";
 export * from "./public.js";
 export { suite } from "./runner.js";
@@ -260,6 +262,7 @@ export function exportPublicReport(
     )
   )
     throw new Invalid("Requires observed evaluation");
+  reportSchema.parse(r);
   const verified = score(r.pairs);
   if (
     Object.entries(verified.counts).some(
@@ -267,6 +270,16 @@ export function exportPublicReport(
     ) ||
     r.pairs.length !== r.observations.length ||
     r.identity.sourceDigest !== (r.input as any).candidate
+  )
+    throw new Invalid("Inconsistent evaluation evidence");
+  if (
+    r.pairs.some(
+      (pair, i) =>
+        pair.category !== verified.pairs[i].category ||
+        pair.id !== r.observations[i].id ||
+        JSON.stringify(pair.candidate.selected) !==
+          JSON.stringify(r.observations[i].selected),
+    )
   )
     throw new Invalid("Inconsistent evaluation evidence");
   const { correct, total, unknown } = routing(r.observations);

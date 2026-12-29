@@ -43,7 +43,22 @@ console.log((await inspectSkill('./candidate',{installed:'./installed'})).matche
 
 Matches use BM25 and optional cosine retrieval with reciprocal rank fusion (60, skill ID breaks ties). Token counts estimate characters divided by four. Use `init` for a suite template and `cleanup` for exited disposable workers.
 
+## Three-repeat benchmark
+
+The [live workflow](.github/workflows/benchmark.yml) runs three rounds of the 50-prompt routing suite and three rounds of the six paired tasks. The available inventory is different for these two jobs. Use the routing suite to measure selection accuracy and the paired suite to measure task outcomes.
+
+```sh
+pnpm build
+node benchmark.mjs > routing.json
+node dist/cli.js evaluate --suite examples/tasks.yaml --candidate examples/installed/subscription-migration --repeat 3 --format json --out tasks.json
+node summarize.mjs routing.json tasks.json
+```
+
+The summary checks case order, denominators and recorded selections. The [evaluation schema](schemas/reportSchema.json) describes private reports. Use the public export command for a reviewed, shareable summary.
+
 ## Operation and privacy
+
+See the [dependency inventory](DEPENDENCIES.md) for declared licenses.
 
 Use `--format text|json|md|html` and a new path for `--out`. Exit 0 completes, 1 trips a gate, 2 flags invalid input and 3 indicates an operational failure or incomplete run. Inspect diagnostics before relying on a clean result. Output may contain source metadata. Keep reports private by default.
 

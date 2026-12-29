@@ -1,0 +1,66 @@
+# Dependency inventory
+
+Production dependencies reported by pnpm 11.25.0 on Windows. Regenerate with `pnpm licenses list --prod --json` after changing the lockfile. Platform-specific optional packages may differ. Review redistribution obligations before release.
+
+| Package | Version | Declared license |
+| --- | --- | --- |
+| @huggingface/jinja | 0.5.13 | MIT |
+| @huggingface/transformers | 3.8.1 | Apache-2.0 |
+| @img/colour | 1.1.0 | MIT |
+| @img/sharp-win32-x64 | 0.34.5 | Apache-2.0 AND LGPL-3.0-or-later |
+| @isaacs/fs-minipass | 4.0.1 | ISC |
+| @protobufjs/aspromise | 1.1.2 | BSD-3-Clause |
+| @protobufjs/base64 | 1.1.2 | BSD-3-Clause |
+| @protobufjs/codegen | 2.0.5 | BSD-3-Clause |
+| @protobufjs/eventemitter | 1.1.1 | BSD-3-Clause |
+| @protobufjs/fetch | 1.1.1 | BSD-3-Clause |
+| @protobufjs/float | 1.0.2 | BSD-3-Clause |
+| @protobufjs/path | 1.1.2 | BSD-3-Clause |
+| @protobufjs/pool | 1.1.0 | BSD-3-Clause |
+| @protobufjs/utf8 | 1.1.2 | BSD-3-Clause |
+| @types/node | 24.19.5 | MIT |
+| boolean | 3.2.0 | MIT |
+| chownr | 3.0.0 | BlueOak-1.0.0 |
+| commander | 14.0.2 | MIT |
+| define-data-property | 1.1.4 | MIT |
+| define-properties | 1.2.1 | MIT |
+| detect-libc | 2.1.2 | Apache-2.0 |
+| detect-node | 2.1.0 | MIT |
+| es-define-property | 1.0.1 | MIT |
+| es-errors | 1.3.0 | MIT |
+| es6-error | 4.1.1 | MIT |
+| escape-string-regexp | 4.0.0 | MIT |
+| flatbuffers | 25.9.23 | Apache-2.0 |
+| global-agent | 3.0.0 | BSD-3-Clause |
+| globalthis | 1.0.4 | MIT |
+| gopd | 1.2.0 | MIT |
+| guid-typescript | 1.0.9 | ISC |
+| has-property-descriptors | 1.0.2 | MIT |
+| json-stringify-safe | 5.0.1 | ISC |
+| long | 5.3.2 | Apache-2.0 |
+| matcher | 3.0.0 | MIT |
+| minipass | 7.1.3 | BlueOak-1.0.0 |
+| minizlib | 3.1.0 | MIT |
+| object-keys | 1.1.1 | MIT |
+| onnxruntime-common | 1.21.0, 1.22.0-dev.20250409-89f8206ba4 | MIT |
+| onnxruntime-node | 1.21.0 | MIT |
+| onnxruntime-web | 1.22.0-dev.20250409-89f8206ba4 | MIT |
+| platform | 1.3.6 | MIT |
+| protobufjs | 7.6.6 | BSD-3-Clause |
+| roarr | 2.15.4 | BSD-3-Clause |
+| semver | 7.8.6 | ISC |
+| semver-compare | 1.0.0 | MIT |
+| serialize-error | 7.0.1 | MIT |
+| sharp | 0.34.5 | Apache-2.0 |
+| sprintf-js | 1.1.3 | BSD-3-Clause |
+| tar | 7.5.24 | BlueOak-1.0.0 |
+| type-fest | 0.13.1 | (MIT OR CC0-1.0) |
+| undici-types | 7.24.6 | MIT |
+| yallist | 5.0.0 | BlueOak-1.0.0 |
+| yaml | 2.9.1 | ISC |
+| zod | 4.3.6 | MIT |
+
+## Models
+
+[Xenova/all-MiniLM-L6-v2](https://huggingface.co/Xenova/all-MiniLM-L6-v2) at revision 751bff37182d3f1213fa05d7196b954e230abad9 uses Apache-2.0. Weights are downloaded separately on request.
+The live evaluation used [Qwen2.5-Coder 3B](https://ollama.com/library/qwen2.5-coder:3b) through Ollama. The model is supplied by the local runtime and is outside the archive. Review its current model-specific terms before redistribution.
