@@ -195,18 +195,34 @@ export function actionFormat(
     additionalProperties: false,
   };
 }
-export const routingPolicy = "intent-and-target-v2";
+export const routingPolicy = "intent-review-v3";
 export function selectionPrompt(skills: Skill[]) {
-  const inventory = skills
-    .map(({ id, description }) => id + " — " + description)
-    .join("\n");
+  const options = JSON.stringify(
+    skills.map(({ id, description }) => ({ id, description })),
+  );
+  return (
+    'Decide whether a listed skill directly covers the requested operation. Default to {"skill":"no_skill"} for unrelated tasks, explanations, or a different operation on the same subject. Only choose a skill when the request calls for its specific procedure. Return {"skill":"exact id"} for a direct match. Available skills: ' +
+    options
+  );
+}
+export function reviewPrompt(skill: Skill) {
+  return [
+    "You are verifying a proposed skill for a user request. Default to no_skill.",
+    "Compare the action and its target. Both must match. Reject a request for a calculation, a count, an explanation, a new feature or an unrelated object unless the skill explicitly covers that operation.",
+    "A synonym is acceptable if the requested result is the same. An accessible description of an image is alt text. Adding a physical unit to a measurement is labeling it.",
+    "Return the skill id only if the requested work directly matches the description. Otherwise return no_skill. Respond with a JSON object with the key skill.",
+    "Proposed skill: " +
+      JSON.stringify({ id: skill.id, description: skill.description }),
+  ].join("\n");
+}
+export function proposalPrompt(skills: Skill[]) {
   return [
     "Select one skill by the intended result of the request.",
     "Match both the operation and the object being changed. Interpret synonyms and implied intent. A request for an accessible description of a picture means image alt text. Adding a measurement suffix to a value means labeling its unit.",
     "Check the requested operation carefully. Counting records is different from editing their labels. Calculating a duration is different from changing a comparison boundary. A shared topic alone is insufficient.",
     "If a skill would produce the requested result, return its exact id. Otherwise return no_skill. Return one JSON object with the key skill.",
     "Available skills:",
-    inventory,
+    skills.map(({ id, description }) => id + " — " + description).join("\n"),
   ].join("\n");
 }
 export function selectionFormat(skills: Skill[]) {
@@ -273,15 +289,20 @@ export async function trial(
     { role: "user", content: c.prompt },
   ];
   try {
+    let proposal: Skill | undefined;
     for (let turn = 0; turn < 12; turn++) {
       const remaining = 120000 - (Date.now() - start);
       if (remaining <= 0) return result(false, "budget");
-      const choosing = turn === 0 && skills.length > 0;
+      const choosing = (turn === 0 && skills.length > 0) || !!proposal;
       const requestMessages = choosing
         ? [
             {
               role: "system",
-              content: selectionPrompt(skills),
+              content: proposal
+                ? reviewPrompt(proposal)
+                : skills.length > 1
+                  ? proposalPrompt(skills)
+                  : selectionPrompt(skills),
             },
             { role: "user", content: c.prompt },
           ]
@@ -296,7 +317,7 @@ export async function trial(
           stream: false,
           messages: requestMessages,
           format: choosing
-            ? selectionFormat(skills)
+            ? selectionFormat(proposal ? [proposal] : skills)
             : actionFormat([], selected, files, route),
           options: {
             temperature: 0,
@@ -337,6 +358,14 @@ export async function trial(
           const match = skills.find((s) => s.id === choice);
           if (choice !== "no_skill" && !match)
             return result(false, "unknown-selection");
+          if (proposal && match && match.id !== proposal.id)
+            return result(false, "unknown-selection");
+          if (!proposal && match && skills.length > 1) {
+            proposal = match;
+            events.push("review_skill");
+            continue;
+          }
+          proposal = undefined;
           if (match) {
             selected.push(match.id);
             events.push("select_skill");

@@ -273,8 +273,41 @@ test("routing sees descriptions, not hidden instructions or expected labels", ()
     { id: "records", description: "Count rows", body: "private instructions" },
   ];
   const p = selectionPrompt(skills);
-  expect(p).toContain("records — Count rows");
+  expect(p).toContain("Count rows");
   expect(p).not.toContain(skills[0].body);
   expect(p).not.toContain("expectedRoute");
   expect(p).toContain("no_skill");
+});
+test("review can reject a proposal without exposing its body", async () => {
+  const mock = vi.spyOn(globalThis, "fetch");
+  const skills = [
+    { id: "one", description: "Rename labels", body: "PRIVATE" },
+    { id: "two", description: "Sort items", body: "PRIVATE" },
+  ];
+  const reply = (skill) =>
+    Response.json({ message: { content: JSON.stringify({ skill }) } });
+  try {
+    mock
+      .mockResolvedValueOnce(reply("one"))
+      .mockResolvedValueOnce(reply("no_skill"));
+    const r = await trial(
+      {
+        id: "case",
+        fixture: "ui-copy",
+        prompt: "Count the rows",
+        checks: [],
+        expectedRoute: null,
+      },
+      skills,
+      "local",
+      true,
+    );
+    expect(r.selected).toEqual([]);
+    expect(r.events).toEqual(["review_skill", "no_skill"]);
+    const review = JSON.parse(mock.mock.calls[1][1].body);
+    expect(review.format.properties.skill.enum).toEqual(["no_skill", "one"]);
+    expect(JSON.stringify(review.messages)).not.toContain("PRIVATE");
+  } finally {
+    mock.mockRestore();
+  }
 });
