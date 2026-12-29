@@ -2,7 +2,7 @@
 
 Local Windows verification with Node 24 and pnpm 11.25.0. `pnpm test` and `pnpm test:pack` exited 0. CI is tracked under Actions. No registry release.
 
-Twelve tests cover scoring, equal-rate regressions, missing routing observations, offline inspection, restricted suites and replay rejection. Local embedding inference produced 384 dimensions. Windows Docker failed to start. Live checks require a working daemon plus Ollama. Do not use simulation counts as model results.
+Fourteen tests cover scoring, equal-rate regressions, missing routing observations, offline inspection, restricted suites and replay rejection. Local embedding inference produced 384 dimensions. Windows Docker failed to start. Live checks require a working daemon plus Ollama. Do not use simulation counts as model results.
 
 Only built-in task fixtures are supported. Keep the model endpoint private. Untrusted text can influence model choices. File actions are restricted to fixture paths and checks use disposable, non-root network-disabled containers. The host keeps a bounded in-memory file map. No host mounts or shell actions. This preview is for controlled fixtures, not adversarial code or certification. Review generated data before export. Only top-level skill folders are discovered in the selected inventory.
 
@@ -21,6 +21,14 @@ The [paired run](https://github.com/ANSH-JAIN-0210/skillproof/actions/runs/52426
 The [final run](https://github.com/ANSH-JAIN-0210/skillproof/actions/runs/52427543106) at ff17452 completed all six pairs. Baseline 4/6, candidate 5/6, one gain, zero regressions, four retained passes and one persistent failure. Only the renewal task selected subscription-migration. Both arms failed the spelling check. The date regression cleared. Windows and Linux CI passed including clean installs. These results describe a single run on six fixtures, with a separate 50-prompt routing test.
 
 To reproduce, run `pnpm test`, `pnpm test:pack`, then `node dist/cli.js evaluate --suite examples/tasks.yaml --candidate examples/installed/subscription-migration --format json --out trial.json` with the workflow's Docker and Ollama prerequisites. `pnpm benchmark` runs three repeats of the routing suite. A missing runtime returns exit 3 and six incomplete task pairs in the smoke suite.
+
+### Three-repeat live benchmark
+
+[GitHub Actions run 52428352953](https://github.com/ANSH-JAIN-0210/skillproof/actions/runs/52428352953) ran both suites at dd42701 with the same Qwen2.5-Coder 3B digest listed above. [Routing](docs/benchmarks/routing.json) scored 46/50 in each repeat, 138/150 overall. The same two missed selections and two false activations occurred each time. The routing job took 241 seconds on an AMD EPYC 7763 runner. Peak memory for the Node controller was 103,140 KiB, excluding the model container.
+
+[Paired tasks](docs/benchmarks/tasks.json) completed 18 pairs with 12 retained, 3 gains, 0 regressions, 3 persistent failures and 0 incomplete. Each repeat passed 4/6 without the skill and 5/6 with it. The renewal task improved each time. The spelling task failed in both arms every time. The average cost per pair increased by 149 tokens and about 10.3 seconds. There was no disagreement across repeats. The task job offered only the migration skill, so use the separate routing job for selection accuracy. The 18 comparisons represent six distinct tasks.
+
+The new report schema and summary utility were checked against the original CI artifacts. The public demo remains a simulation. The Store import was verified on a disposable catalog with matching original bytes and a one-byte change.
 
 ## Release and rollback
 

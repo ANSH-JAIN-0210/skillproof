@@ -1,0 +1,70 @@
+{
+  "suite": "tasks",
+  "model": "qwen2.5-coder:3b",
+  "modelDigest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+  "repeat": 3,
+  "cases": 6,
+  "runs": [
+    {
+      "repeat": 1,
+      "counts": {
+        "retained": 4,
+        "gains": 1,
+        "regressions": 0,
+        "persistent": 1,
+        "incomplete": 0,
+        "valid": 6
+      },
+      "baseline": 66.66666666666667,
+      "candidate": 83.33333333333333,
+      "delta": 16.666666666666668,
+      "meanTokenDelta": 149,
+      "meanMsDelta": 9251.666666666666
+    },
+    {
+      "repeat": 2,
+      "counts": {
+        "retained": 4,
+        "gains": 1,
+        "regressions": 0,
+        "persistent": 1,
+        "incomplete": 0,
+        "valid": 6
+      },
+      "baseline": 66.66666666666667,
+      "candidate": 83.33333333333333,
+      "delta": 16.666666666666668,
+      "meanTokenDelta": 149,
+      "meanMsDelta": 10836.166666666666
+    },
+    {
+      "repeat": 3,
+      "counts": {
+        "retained": 4,
+        "gains": 1,
+        "regressions": 0,
+        "persistent": 1,
+        "incomplete": 0,
+        "valid": 6
+      },
+      "baseline": 66.66666666666667,
+      "candidate": 83.33333333333333,
+      "delta": 16.666666666666668,
+      "meanTokenDelta": 149,
+      "meanMsDelta": 10900.5
+    }
+  ],
+  "selectionDisagreement": [],
+  "outcomeDisagreement": [],
+  "totals": {
+    "retained": 12,
+    "gains": 3,
+    "regressions": 0,
+    "persistent": 3,
+    "incomplete": 0,
+    "valid": 18
+  },
+  "baseline": 66.66666666666667,
+  "candidate": 83.33333333333333,
+  "delta": 16.666666666666668
+}

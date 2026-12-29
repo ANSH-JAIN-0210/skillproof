@@ -59,7 +59,8 @@ export function cache<T>(
   if (!enabled) return calc();
   const dir = join(homedir(), ".cache", name);
   fs.mkdirSync(dir, { recursive: true });
-  const db = new DatabaseSync(join(dir, "v1.db"));
+  const db = new DatabaseSync(join(dir, "v1.db"), { timeout: 2000 });
+  let computed: { value: T } | undefined;
   try {
     db.exec("CREATE TABLE IF NOT EXISTS results(k TEXT PRIMARY KEY,v TEXT);");
     if (key === "clear") {
@@ -72,8 +73,9 @@ export function cache<T>(
       try {
         return JSON.parse(String(row.v));
       } catch {}
-    const result = calc(),
-      v = JSON.stringify(result);
+    const result = calc();
+    computed = { value: result };
+    const v = JSON.stringify(result);
     if (v.length < 1000000) {
       db.prepare("INSERT OR REPLACE INTO results VALUES(?,?)").run(k, v);
       db.exec(
@@ -81,6 +83,15 @@ export function cache<T>(
       );
     }
     return result;
+  } catch (error) {
+    if (
+      key === "clear" ||
+      !(error instanceof Error) ||
+      !("errcode" in error) ||
+      ![5, 6].includes(Number(error.errcode))
+    )
+      throw error;
+    return computed ? computed.value : calc();
   } finally {
     db.close();
   }
