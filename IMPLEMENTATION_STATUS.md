@@ -2,7 +2,7 @@
 
 Local Windows verification with Node 24 and pnpm 11.25.0. `pnpm test` and `pnpm test:pack` exited 0. CI is tracked under Actions. No registry release.
 
-Eleven tests cover scoring, equal-rate regressions, missing routing observations, offline inspection, restricted suites and replay rejection. Local embedding inference produced 384 dimensions. Windows Docker failed to start. Live checks require a working daemon plus Ollama. Do not use simulation counts as model results.
+Twelve tests cover scoring, equal-rate regressions, missing routing observations, offline inspection, restricted suites and replay rejection. Local embedding inference produced 384 dimensions. Windows Docker failed to start. Live checks require a working daemon plus Ollama. Do not use simulation counts as model results.
 
 Only built-in task fixtures are supported. Keep the model endpoint private. Untrusted text can influence model choices. File actions are restricted to fixture paths and checks use disposable, non-root network-disabled containers. The host keeps a bounded in-memory file map. No host mounts or shell actions. This preview is for controlled fixtures, not adversarial code or certification. Review generated data before export. Only top-level skill folders are discovered in the selected inventory.
 
@@ -11,6 +11,16 @@ Only built-in task fixtures are supported. Keep the model endpoint private. Untr
 The first live run exposed an invalid baseline action. The empty inventory now removes skill selection. The [first rerun](https://github.com/ANSH-JAIN-0210/skillproof/actions/runs/52425526978) had six valid pairs with four retained passes, two persistent failures and zero unavailable selections. Its selection check failed because the model skipped the candidate on all six tasks.
 
 The updated runner makes a separate, explicit choice from the available skill IDs or an empty selection before editing. The selected body is loaded only after that choice. Both arms use the same model and fixture restrictions. The 50-prompt benchmark runs separately from task evaluation. Local pnpm test and pnpm lint exited 0. The public demo uses replay data.
+
+### Live evidence
+
+The [50-prompt run](https://github.com/ANSH-JAIN-0210/skillproof/actions/runs/52426967598) used Qwen2.5-Coder 3B through Ollama on a Linux GitHub runner. The model digest was f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225. With explicit `no_skill`, the frozen suite scored 46/50 (92%), up from 34/50. The two missed skills were image-alt and unit-label. The false activations were date-boundary and csv-header. Both runs used the same suite digest. These are single-repeat measurements on the development suite. The final prompt was adjusted after inspecting the earlier results.
+
+The [paired run](https://github.com/ANSH-JAIN-0210/skillproof/actions/runs/52426963949) produced one gain, one regression, three retained passes and one persistent failure. The baseline tried no unavailable skills. The date task regressed even though the candidate declined the skill. The runner now removes inventory text from the editing prompt and uses identical editing requests for both arms whenever no skill was chosen. A regression test compares the entire inference request.
+
+The [final run](https://github.com/ANSH-JAIN-0210/skillproof/actions/runs/52427543106) at ff17452 completed all six pairs. Baseline 4/6, candidate 5/6, one gain, zero regressions, four retained passes and one persistent failure. Only the renewal task selected subscription-migration. Both arms failed the spelling check. The date regression cleared. Windows and Linux CI passed including clean installs. These results describe a single run on six fixtures, with a separate 50-prompt routing test.
+
+To reproduce, run `pnpm test`, `pnpm test:pack`, then `node dist/cli.js evaluate --suite examples/tasks.yaml --candidate examples/installed/subscription-migration --format json --out trial.json` with the workflow's Docker and Ollama prerequisites. `pnpm benchmark` runs three repeats of the routing suite. A missing runtime returns exit 3 and six incomplete task pairs in the smoke suite.
 
 ## Release and rollback
 
