@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { Command } from "commander";
+import { fileURLToPath } from "node:url";
 import { writeFileSync } from "node:fs";
 import { command, output, run, read, Invalid } from "./common.js";
 import { evaluateSuite, inspectSkill, exportPublicReport } from "./index.js";
@@ -11,11 +12,7 @@ cli
   .action(() =>
     writeFileSync(
       "suite.yaml",
-      read(
-        new URL("../examples/tasks.yaml", import.meta.url).pathname
-          .replace(/^\/([A-Za-z]:)/, "$1")
-          .replaceAll("%20", " "),
-      ),
+      read(fileURLToPath(new URL("../examples/tasks.yaml", import.meta.url))),
       { flag: "wx" },
     ),
   );

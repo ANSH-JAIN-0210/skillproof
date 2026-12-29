@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { inventory, loadSkill, yaml } from "./inspect.js";
-import { suite, doctor, trial, fixtures, type Trial } from "./runner.js";
+import { suite, doctor, trial, fixtures, image, type Trial } from "./runner.js";
 import { read, envelope, hash, Invalid } from "./common.js";
 import { publicReport } from "./public.js";
 export * from "./inspect.js";
@@ -150,8 +150,12 @@ export async function evaluateSuite(o: Opt) {
     temperature: 0,
     turns: 12,
     seconds: 120,
+    contextTokens: 4096,
+    workerImage: image,
     fixtureDigest: hash(JSON.stringify(fixtures)),
-    inventoryDigest: hash(JSON.stringify(skills.map((x) => x.bundleDigest))),
+    inventoryDigest: hash(
+      JSON.stringify(skills.map((x) => [x.id, x.digest, x.bundleDigest])),
+    ),
     runtime: process.version,
   };
   const base = {
@@ -248,10 +252,24 @@ export function exportPublicReport(
     r.simulation !== false ||
     r.mode !== "skillproof-local" ||
     !r.identity ||
-    !r.counts.valid
+    !r.counts.valid ||
+    r.settings?.agent !== "skillproof-local" ||
+    !r.pairs?.length ||
+    r.pairs.some((p) =>
+      [p.baseline, p.candidate].some((t) => t.events?.includes("simulated")),
+    )
   )
     throw new Invalid("Requires observed evaluation");
-  const { correct, total, unknown } = r.routing;
+  const verified = score(r.pairs);
+  if (
+    Object.entries(verified.counts).some(
+      ([key, v]) => v !== r.counts[key as keyof typeof r.counts],
+    ) ||
+    r.pairs.length !== r.observations.length ||
+    r.identity.sourceDigest !== (r.input as any).candidate
+  )
+    throw new Invalid("Inconsistent evaluation evidence");
+  const { correct, total, unknown } = routing(r.observations);
   return publicReport.parse({
     schemaVersion: "skillproof.public.v1",
     ...r.identity,

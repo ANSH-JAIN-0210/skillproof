@@ -74,13 +74,11 @@ test("simulation cannot export", async () => {
 import { actionFormat, trial } from "./dist/runner.js";
 import { vi } from "vitest";
 test("empty baseline cannot select a skill or a nonexistent path", async () => {
-  const mock = vi
-    .spyOn(globalThis, "fetch")
-    .mockResolvedValueOnce(
-      Response.json({
-        message: { content: JSON.stringify({ action: "finish" }) },
-      }),
-    );
+  const mock = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+    Response.json({
+      message: { content: JSON.stringify({ action: "finish" }) },
+    }),
+  );
   try {
     const r = await trial(
       {
@@ -118,4 +116,76 @@ test("a selected skill disappears from the next set of choices", () => {
   expect(
     actionFormat(skills, ["one", "two"], {}, true).properties.action.enum,
   ).toEqual(["finish"]);
+});
+test("replay cannot be exported by changing only the mode and simulation flag", async () => {
+  const r = await evaluateSuite({
+    candidate,
+    suite: "examples/tasks.yaml",
+    agent: "replay",
+  });
+  r.simulation = false;
+  r.mode = "skillproof-local";
+  r.settings.agent = "skillproof-local";
+  r.settings.modelDigest = "a".repeat(64);
+  expect(() =>
+    exportPublicReport(
+      r,
+      "https://github.com/example/tool/commit/" + "a".repeat(40),
+    ),
+  ).toThrow("Requires observed evaluation");
+});
+test("observed counts must match the paired evidence", async () => {
+  const r = await evaluateSuite({
+    candidate,
+    suite: "examples/tasks.yaml",
+    agent: "replay",
+  });
+  r.simulation = false;
+  r.mode = "skillproof-local";
+  r.settings.agent = "skillproof-local";
+  r.settings.modelDigest = "a".repeat(64);
+  for (const p of r.pairs)
+    for (const t of [p.candidate, p.baseline]) t.events = ["finish"];
+  const ref = "https://github.com/example/tool/commit/" + "a".repeat(40);
+  expect(exportPublicReport(r, ref).valid).toBe(6);
+  r.counts.gains++;
+  expect(() => exportPublicReport(r, ref)).toThrow(
+    "Inconsistent evaluation evidence",
+  );
+});
+test("routing can abstain or load exactly one selected skill", async () => {
+  const skill = {
+    id: "migration",
+    description: "Change the API",
+    body: "PRIVATE BODY",
+  };
+  const mock = vi.spyOn(globalThis, "fetch");
+  try {
+    for (const choice of ["", "migration"]) {
+      mock.mockResolvedValueOnce(
+        Response.json({
+          message: { content: JSON.stringify({ skill: choice }) },
+        }),
+      );
+      const result = await trial(
+        {
+          fixture: "ui-copy",
+          prompt: "Change the API",
+          checks: [],
+          expectedRoute: "migration",
+          id: "task",
+        },
+        [skill],
+        "local",
+        true,
+      );
+      const request = JSON.parse(mock.mock.calls.at(-1)[1].body);
+      expect(request.format.properties.skill.enum).toEqual(["", "migration"]);
+      expect(JSON.stringify(request.messages)).not.toContain(skill.body);
+      expect(result.selected).toEqual(choice ? [choice] : []);
+      expect(result.pass).toBe(!!choice);
+    }
+  } finally {
+    mock.mockRestore();
+  }
 });

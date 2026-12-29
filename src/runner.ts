@@ -195,6 +195,16 @@ export function actionFormat(
     additionalProperties: false,
   };
 }
+export function selectionFormat(skills: Skill[]) {
+  return {
+    type: "object",
+    properties: {
+      skill: { type: "string", enum: ["", ...skills.map((s) => s.id)] },
+    },
+    required: ["skill"],
+    additionalProperties: false,
+  };
+}
 export async function trial(
   c: Case,
   skills: Skill[],
@@ -221,7 +231,7 @@ export async function trial(
       content:
         "Return one JSON object per turn. " +
         (skills.length
-          ? 'Choose a skill only if its description matches the task. Use {"action":"select_skill","id":"<exact inventory id>"} once per relevant skill. Otherwise proceed without a skill. '
+          ? "Use the selected skill instructions if provided. "
           : "No skills are available. Work directly on the task. ") +
         (route
           ? 'Return {"action":"finish"} when no skill applies or selection is complete.'
@@ -238,6 +248,20 @@ export async function trial(
     for (let turn = 0; turn < 12; turn++) {
       const remaining = 120000 - (Date.now() - start);
       if (remaining <= 0) return result(false, "budget");
+      const choosing = turn === 0 && skills.length > 0;
+      const requestMessages = choosing
+        ? [
+            {
+              role: "system",
+              content:
+                'Choose the single skill whose description matches the requested work. Return {"skill":"exact id"} for a match or {"skill":""} when none applies. Match the requested action, not just a shared word. Available skills: ' +
+                JSON.stringify(
+                  skills.map(({ id, description }) => ({ id, description })),
+                ),
+            },
+            { role: "user", content: c.prompt },
+          ]
+        : messages;
       const res = await fetch("http://127.0.0.1:11434/api/chat", {
         method: "POST",
         redirect: "error",
@@ -246,8 +270,10 @@ export async function trial(
         body: JSON.stringify({
           model,
           stream: false,
-          messages,
-          format: actionFormat(skills, selected, files, route),
+          messages: requestMessages,
+          format: choosing
+            ? selectionFormat(skills)
+            : actionFormat([], selected, files, route),
           options: {
             temperature: 0,
             seed: 42,
@@ -282,6 +308,32 @@ export async function trial(
       let a: z.infer<typeof action>;
       try {
         const x = JSON.parse(data.message.content);
+        if (choosing) {
+          const choice = z.strictObject({ skill: z.string() }).parse(x).skill;
+          const match = skills.find((s) => s.id === choice);
+          if (choice && !match) return result(false, "unknown-selection");
+          if (match) {
+            selected.push(match.id);
+            events.push("select_skill");
+            messages.push(
+              {
+                role: "assistant",
+                content: JSON.stringify({
+                  action: "select_skill",
+                  id: match.id,
+                }),
+              },
+              {
+                role: "user",
+                content:
+                  match.body.slice(0, 12000) +
+                  "\nNow read the relevant file, write the edit and finish.",
+              },
+            );
+          } else events.push("no_skill");
+          if (route) return result((selected[0] ?? null) === c.expectedRoute);
+          continue;
+        }
         a = action.parse(
           x.action === "finish"
             ? { action: x.action }

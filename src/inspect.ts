@@ -3,7 +3,7 @@ import { join, basename, dirname, resolve } from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
 import { read, safe, Invalid, cache, envelope, hash } from "./common.js";
-import { vectors } from "./model.js";
+import { vectors, revision } from "./model.js";
 const meta = z.strictObject({
   name: z.string().regex(/^[a-z0-9][a-z0-9-]{0,63}$/),
   description: z.string().trim().min(1).max(2048),
@@ -180,12 +180,15 @@ export async function inspectSkill(
   return {
     ...envelope(
       { digest: candidate.digest, inventory: others.map((x) => x.digest) },
-      {},
+      {
+        modelRevision: matches.some((x) => x.cosine !== null) ? revision : null,
+      },
     ),
     tool: "SkillProof · inspection",
     mode: matches.some((x) => x.cosine !== null)
       ? "semantic + lexical"
       : "lexical",
+    modelRevision: matches.some((x) => x.cosine !== null) ? revision : null,
     candidate,
     matches,
     counts: {
