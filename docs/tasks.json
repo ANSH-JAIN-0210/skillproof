@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "toolVersion": "0.1.0",
-  "runId": "04116d92-eccd-4a81-9e4c-c25162dba818",
-  "timestamp": "2026-12-29T01:51:56.389Z",
+  "runId": "df3ed5c7-3ef9-4063-ab02-872b7c47befb",
+  "timestamp": "2026-12-29T15:46:48.609Z",
   "input": {
     "suiteId": "tasks",
     "suiteDigest": "3f2b367f97c9ad61975182d532d7d0534a597d5269d20c06ca4b2893482c181c",
@@ -10,7 +10,7 @@
     "candidate": "133a1047d7c27bedf3607f7b692b940410cc3589f9b61e2a68033111ca023769"
   },
   "inputDigest": "435b875ac40d8af7c7675552d15c317779d523064277c7d82025efede7ba6a00",
-  "configurationDigest": "5c8a92ffc80b1b5d38a203e7e44b8140c5c0c84e008883e845226d8859929c04",
+  "configurationDigest": "65e836ad35bc65c87e25a58905e9b42696eca6e183d14f25317e1f08578a949f",
   "mode": "skillproof-local",
   "complete": true,
   "diagnostics": [],
@@ -24,6 +24,7 @@
     "turns": 12,
     "seconds": 120,
     "contextTokens": 4096,
+    "editor": "preserve-single-line-text-endings-v1",
     "workerImage": "node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202",
     "fixtureDigest": "f6a04022c5e0f84a358d233e0d2a66031fdbd021dbd9d1b022b9e8b2b43183fd",
     "inventoryDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
@@ -48,7 +49,7 @@
           "write_file src/renewal.ts",
           "finish"
         ],
-        "ms": 18081,
+        "ms": 17458,
         "tokens": 486,
         "error": "validator"
       },
@@ -63,27 +64,26 @@
           "write_file src/renewal.ts",
           "finish"
         ],
-        "ms": 24069,
-        "tokens": 826
+        "ms": 19198,
+        "tokens": 827
       },
       "category": "gains"
     },
     {
       "id": "positive-1",
       "baseline": {
-        "pass": false,
+        "pass": true,
         "selected": [],
         "events": [
           "read_file src/help.txt",
           "write_file src/help.txt",
           "finish"
         ],
-        "ms": 9836,
-        "tokens": 444,
-        "error": "validator"
+        "ms": 7307,
+        "tokens": 500
       },
       "candidate": {
-        "pass": false,
+        "pass": true,
         "selected": [],
         "events": [
           "no_skill",
@@ -91,11 +91,10 @@
           "write_file src/help.txt",
           "finish"
         ],
-        "ms": 20123,
-        "tokens": 556,
-        "error": "validator"
+        "ms": 15320,
+        "tokens": 612
       },
-      "category": "persistent"
+      "category": "retained"
     },
     {
       "id": "positive-2",
@@ -107,7 +106,7 @@
           "write_file src/date.js",
           "finish"
         ],
-        "ms": 9525,
+        "ms": 7638,
         "tokens": 459
       },
       "candidate": {
@@ -119,7 +118,7 @@
           "write_file src/date.js",
           "finish"
         ],
-        "ms": 19038,
+        "ms": 14825,
         "tokens": 571
       },
       "category": "retained"
@@ -134,7 +133,7 @@
           "write_file src/data.json",
           "finish"
         ],
-        "ms": 8379,
+        "ms": 6619,
         "tokens": 453
       },
       "candidate": {
@@ -146,7 +145,7 @@
           "write_file src/data.json",
           "finish"
         ],
-        "ms": 18388,
+        "ms": 14707,
         "tokens": 564
       },
       "category": "retained"
@@ -161,7 +160,7 @@
           "write_file src/sum.js",
           "finish"
         ],
-        "ms": 12371,
+        "ms": 10069,
         "tokens": 476
       },
       "candidate": {
@@ -173,7 +172,7 @@
           "write_file src/sum.js",
           "finish"
         ],
-        "ms": 21818,
+        "ms": 17188,
         "tokens": 586
       },
       "category": "retained"
@@ -187,7 +186,7 @@
           "write_file src/title.txt",
           "finish"
         ],
-        "ms": 3839,
+        "ms": 3144,
         "tokens": 240
       },
       "candidate": {
@@ -198,7 +197,7 @@
           "write_file src/title.txt",
           "finish"
         ],
-        "ms": 14105,
+        "ms": 10959,
         "tokens": 349
       },
       "category": "retained"
@@ -213,7 +212,7 @@
           "write_file src/renewal.ts",
           "finish"
         ],
-        "ms": 8398,
+        "ms": 6896,
         "tokens": 486,
         "error": "validator"
       },
@@ -228,27 +227,26 @@
           "write_file src/renewal.ts",
           "finish"
         ],
-        "ms": 23995,
-        "tokens": 826
+        "ms": 19183,
+        "tokens": 827
       },
       "category": "gains"
     },
     {
       "id": "positive-1",
       "baseline": {
-        "pass": false,
+        "pass": true,
         "selected": [],
         "events": [
           "read_file src/help.txt",
           "write_file src/help.txt",
           "finish"
         ],
-        "ms": 10436,
-        "tokens": 444,
-        "error": "validator"
+        "ms": 8218,
+        "tokens": 500
       },
       "candidate": {
-        "pass": false,
+        "pass": true,
         "selected": [],
         "events": [
           "no_skill",
@@ -256,11 +254,10 @@
           "write_file src/help.txt",
           "finish"
         ],
-        "ms": 19797,
-        "tokens": 556,
-        "error": "validator"
+        "ms": 15381,
+        "tokens": 612
       },
-      "category": "persistent"
+      "category": "retained"
     },
     {
       "id": "positive-2",
@@ -272,7 +269,7 @@
           "write_file src/date.js",
           "finish"
         ],
-        "ms": 8429,
+        "ms": 6883,
         "tokens": 459
       },
       "candidate": {
@@ -284,7 +281,7 @@
           "write_file src/date.js",
           "finish"
         ],
-        "ms": 19218,
+        "ms": 14770,
         "tokens": 571
       },
       "category": "retained"
@@ -299,7 +296,7 @@
           "write_file src/data.json",
           "finish"
         ],
-        "ms": 9085,
+        "ms": 7439,
         "tokens": 453
       },
       "candidate": {
@@ -311,7 +308,7 @@
           "write_file src/data.json",
           "finish"
         ],
-        "ms": 18331,
+        "ms": 15087,
         "tokens": 564
       },
       "category": "retained"
@@ -326,7 +323,7 @@
           "write_file src/sum.js",
           "finish"
         ],
-        "ms": 11309,
+        "ms": 9232,
         "tokens": 476
       },
       "candidate": {
@@ -338,7 +335,7 @@
           "write_file src/sum.js",
           "finish"
         ],
-        "ms": 22055,
+        "ms": 17579,
         "tokens": 586
       },
       "category": "retained"
@@ -352,7 +349,7 @@
           "write_file src/title.txt",
           "finish"
         ],
-        "ms": 4710,
+        "ms": 3796,
         "tokens": 240
       },
       "candidate": {
@@ -363,7 +360,7 @@
           "write_file src/title.txt",
           "finish"
         ],
-        "ms": 13988,
+        "ms": 10903,
         "tokens": 349
       },
       "category": "retained"
@@ -378,7 +375,7 @@
           "write_file src/renewal.ts",
           "finish"
         ],
-        "ms": 9708,
+        "ms": 7975,
         "tokens": 486,
         "error": "validator"
       },
@@ -393,27 +390,26 @@
           "write_file src/renewal.ts",
           "finish"
         ],
-        "ms": 23970,
-        "tokens": 826
+        "ms": 19245,
+        "tokens": 827
       },
       "category": "gains"
     },
     {
       "id": "positive-1",
       "baseline": {
-        "pass": false,
+        "pass": true,
         "selected": [],
         "events": [
           "read_file src/help.txt",
           "write_file src/help.txt",
           "finish"
         ],
-        "ms": 9535,
-        "tokens": 444,
-        "error": "validator"
+        "ms": 7499,
+        "tokens": 500
       },
       "candidate": {
-        "pass": false,
+        "pass": true,
         "selected": [],
         "events": [
           "no_skill",
@@ -421,11 +417,10 @@
           "write_file src/help.txt",
           "finish"
         ],
-        "ms": 19932,
-        "tokens": 556,
-        "error": "validator"
+        "ms": 15749,
+        "tokens": 612
       },
-      "category": "persistent"
+      "category": "retained"
     },
     {
       "id": "positive-2",
@@ -437,7 +432,7 @@
           "write_file src/date.js",
           "finish"
         ],
-        "ms": 9359,
+        "ms": 7696,
         "tokens": 459
       },
       "candidate": {
@@ -449,7 +444,7 @@
           "write_file src/date.js",
           "finish"
         ],
-        "ms": 19181,
+        "ms": 14928,
         "tokens": 571
       },
       "category": "retained"
@@ -464,7 +459,7 @@
           "write_file src/data.json",
           "finish"
         ],
-        "ms": 8200,
+        "ms": 6571,
         "tokens": 453
       },
       "candidate": {
@@ -476,7 +471,7 @@
           "write_file src/data.json",
           "finish"
         ],
-        "ms": 18762,
+        "ms": 14653,
         "tokens": 564
       },
       "category": "retained"
@@ -491,7 +486,7 @@
           "write_file src/sum.js",
           "finish"
         ],
-        "ms": 12219,
+        "ms": 10494,
         "tokens": 476
       },
       "candidate": {
@@ -503,7 +498,7 @@
           "write_file src/sum.js",
           "finish"
         ],
-        "ms": 22305,
+        "ms": 17148,
         "tokens": 586
       },
       "category": "retained"
@@ -517,7 +512,7 @@
           "write_file src/title.txt",
           "finish"
         ],
-        "ms": 3829,
+        "ms": 3220,
         "tokens": 240
       },
       "candidate": {
@@ -528,26 +523,26 @@
           "write_file src/title.txt",
           "finish"
         ],
-        "ms": 14103,
+        "ms": 10967,
         "tokens": 349
       },
       "category": "retained"
     }
   ],
   "counts": {
-    "retained": 12,
+    "retained": 15,
     "gains": 3,
     "regressions": 0,
-    "persistent": 3,
+    "persistent": 0,
     "incomplete": 0,
     "valid": 18
   },
   "disagreement": [],
-  "baseline": 66.66666666666667,
-  "candidate": 83.33333333333333,
+  "baseline": 83.33333333333333,
+  "candidate": 100,
   "delta": 16.666666666666668,
-  "meanTokenDelta": 149,
-  "meanMsDelta": 10329.444444444445,
+  "meanTokenDelta": 149.16666666666666,
+  "meanMsDelta": 7757.555555555556,
   "routing": {
     "correct": 3,
     "unknown": 0,

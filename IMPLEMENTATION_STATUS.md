@@ -2,7 +2,7 @@
 
 Local Windows verification with Node 24 and pnpm 11.25.0. `pnpm test` and `pnpm test:pack` exited 0. CI is tracked under Actions. No registry release.
 
-Fourteen tests cover scoring, equal-rate regressions, missing routing observations, offline inspection, restricted suites and replay rejection. Local embedding inference produced 384 dimensions. Windows Docker failed to start. Live checks require a working daemon plus Ollama. Do not use simulation counts as model results.
+Fifteen tests cover scoring, equal-rate regressions, missing routing observations, offline inspection, restricted suites and replay rejection. Local embedding inference produced 384 dimensions. Windows Docker failed to start. Live checks require a working daemon plus Ollama. Do not use simulation counts as model results.
 
 Only built-in task fixtures are supported. Keep the model endpoint private. Untrusted text can influence model choices. File actions are restricted to fixture paths and checks use disposable, non-root network-disabled containers. The host keeps a bounded in-memory file map. No host mounts or shell actions. This preview is for controlled fixtures, not adversarial code or certification. Review generated data before export. Only top-level skill folders are discovered in the selected inventory.
 
@@ -29,6 +29,14 @@ To reproduce, run `pnpm test`, `pnpm test:pack`, then `node dist/cli.js evaluate
 [Paired tasks](docs/benchmarks/tasks.json) completed 18 pairs with 12 retained, 3 gains, 0 regressions, 3 persistent failures and 0 incomplete. Each repeat passed 4/6 without the skill and 5/6 with it. The renewal task improved each time. The spelling task failed in both arms every time. The average cost per pair increased by 149 tokens and about 10.3 seconds. There was no disagreement across repeats. The task job offered only the migration skill, so use the separate routing job for selection accuracy. The 18 comparisons represent six distinct tasks.
 
 The new report schema and summary utility were checked against the original CI artifacts. The public explorer opens on the measured task run and labels simulated results separately. The Store import was verified on a disposable catalog with matching original bytes and a one-byte change.
+
+## Plain-text editing and benchmark rerun
+
+The [three-repeat rerun](https://github.com/ANSH-JAIN-0210/skillproof/actions/runs/52555796706) at df97da5 used the same suite, fixture, candidate and model digests as the earlier benchmark. The editor now shows plain text as a JSON string so whitespace is visible. Single-line text replacements preserve the original line terminator. The original spelling validator still compares the entire output byte for byte.
+
+Both arms passed the spelling task on all three repeats. No write required the line-ending fallback. The baseline passed 15/18 and the candidate passed 18/18. All three gains came from the renewal task. There were 15 retained passes, zero regressions, zero persistent failures and zero incomplete pairs. The average difference was 149 tokens and 7.8 seconds per pair. Routing remained 138/150, with no variation between repeats. These are repeated runs of the same six tasks and 50 prompts.
+
+The public explorer now displays this run. Recalculate the summaries with `node summarize.mjs docs/routing.json docs/tasks.json`. The earlier figures above describe the original run. The [smoke test](https://github.com/ANSH-JAIN-0210/skillproof/actions/runs/52555776917) passed on Linux with Docker and Ollama. Windows and Linux CI, local tests, lint and clean package installation passed.
 
 ## Release and rollback
 

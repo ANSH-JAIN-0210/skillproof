@@ -56,6 +56,8 @@ node dist/cli.js evaluate --suite examples/tasks.yaml --candidate examples/insta
 node summarize.mjs routing.json tasks.json
 ```
 
+For a local preview of the benchmark refresh, run `node prepare-results.mjs <artifact-directory> <run-id> <commit-sha>` with reviewed live reports named `tasks.json` and `routing.json`. This checks the benchmark inputs and spelling results before updating the explorer files. Review the diff before pushing.
+
 The summary checks case order, denominators and recorded selections. The [evaluation schema](schemas/reportSchema.json) describes private reports. Use the public export command for a reviewed, shareable summary.
 
 ## Operation and privacy

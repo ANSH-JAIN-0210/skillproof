@@ -1,11 +1,11 @@
 {
-  "cpu": "AMD EPYC 7763 64-Core Processor",
-  "peakKiB": 103140,
-  "ms": 241049.389437,
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "peakKiB": 106888,
+  "ms": 151169.175825,
   "schemaVersion": 1,
   "toolVersion": "0.1.0",
-  "runId": "b5b255bd-6ec2-44f0-afa5-18dd6d74499f",
-  "timestamp": "2026-12-29T01:51:55.905Z",
+  "runId": "0bb36de0-0e96-4306-bd4e-29aa52d5c99d",
+  "timestamp": "2026-12-29T15:46:48.842Z",
   "input": {
     "suiteId": "routing",
     "suiteDigest": "902ca8ac850e46d1b0d29f74f70b166ecc6b338719d935bb04cb1e1ac846c0d6",
@@ -13,7 +13,7 @@
     "candidate": null
   },
   "inputDigest": "260ecb267fddaf835df9c742c76159fb2cd1a9de816c4a6896ed7ead154b01f2",
-  "configurationDigest": "8a7b090d36c21a08a959243986ee4d15c31325a8fa0f8986ba089da40f3bf73a",
+  "configurationDigest": "37e0eeddbee981e9dc9dc895d83b0443b10ff60658d15c28cfe371227821e43a",
   "mode": "skillproof-local",
   "complete": true,
   "diagnostics": [],
@@ -27,6 +27,7 @@
     "turns": 12,
     "seconds": 120,
     "contextTokens": 4096,
+    "editor": "preserve-single-line-text-endings-v1",
     "workerImage": "node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202",
     "fixtureDigest": "f6a04022c5e0f84a358d233e0d2a66031fdbd021dbd9d1b022b9e8b2b43183fd",
     "inventoryDigest": "9c49e3b3293ae7dae635ab805c955c742da22786febefcd3a17bbecda97977a4",

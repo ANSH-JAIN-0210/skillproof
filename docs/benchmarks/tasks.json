@@ -8,63 +8,63 @@
     {
       "repeat": 1,
       "counts": {
-        "retained": 4,
+        "retained": 5,
         "gains": 1,
         "regressions": 0,
-        "persistent": 1,
+        "persistent": 0,
         "incomplete": 0,
         "valid": 6
       },
-      "baseline": 66.66666666666667,
-      "candidate": 83.33333333333333,
+      "baseline": 83.33333333333333,
+      "candidate": 100,
       "delta": 16.666666666666668,
-      "meanTokenDelta": 149,
-      "meanMsDelta": 9251.666666666666
+      "meanTokenDelta": 149.16666666666666,
+      "meanMsDelta": 6660.333333333333
     },
     {
       "repeat": 2,
       "counts": {
-        "retained": 4,
+        "retained": 5,
         "gains": 1,
         "regressions": 0,
-        "persistent": 1,
+        "persistent": 0,
         "incomplete": 0,
         "valid": 6
       },
-      "baseline": 66.66666666666667,
-      "candidate": 83.33333333333333,
+      "baseline": 83.33333333333333,
+      "candidate": 100,
       "delta": 16.666666666666668,
-      "meanTokenDelta": 149,
-      "meanMsDelta": 10836.166666666666
+      "meanTokenDelta": 149.16666666666666,
+      "meanMsDelta": 8406.5
     },
     {
       "repeat": 3,
       "counts": {
-        "retained": 4,
+        "retained": 5,
         "gains": 1,
         "regressions": 0,
-        "persistent": 1,
+        "persistent": 0,
         "incomplete": 0,
         "valid": 6
       },
-      "baseline": 66.66666666666667,
-      "candidate": 83.33333333333333,
+      "baseline": 83.33333333333333,
+      "candidate": 100,
       "delta": 16.666666666666668,
-      "meanTokenDelta": 149,
-      "meanMsDelta": 10900.5
+      "meanTokenDelta": 149.16666666666666,
+      "meanMsDelta": 8205.833333333334
     }
   ],
   "selectionDisagreement": [],
   "outcomeDisagreement": [],
   "totals": {
-    "retained": 12,
+    "retained": 15,
     "gains": 3,
     "regressions": 0,
-    "persistent": 3,
+    "persistent": 0,
     "incomplete": 0,
     "valid": 18
   },
-  "baseline": 66.66666666666667,
-  "candidate": 83.33333333333333,
+  "baseline": 83.33333333333333,
+  "candidate": 100,
   "delta": 16.666666666666668
 }

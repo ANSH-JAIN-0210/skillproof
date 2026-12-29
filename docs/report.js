@@ -33,7 +33,7 @@ const pct = (x) =>
   x == null ? "—" : Number(x).toFixed(1).replace(/\.0$/, "") + "%";
 const source = [
   "View benchmark ↗",
-  "https://github.com/ANSH-JAIN-0210/skillproof/actions/runs/52428352953",
+  "https://github.com/ANSH-JAIN-0210/skillproof/actions/runs/52555796706",
 ];
 function bar(label, value) {
   const fill = box("fill" + (label === "Baseline" ? " other" : ""));
@@ -61,7 +61,16 @@ function arm(name, a) {
         "muted",
       ),
     );
-  for (const event of a.events) info.append(el("code", event), el("br"));
+  for (const event of a.events)
+    info.append(
+      el(
+        "code",
+        event === "preserved_line_ending"
+          ? "Preserved original line ending"
+          : event,
+      ),
+      el("br"),
+    );
   return info;
 }
 function tasks(r, index) {
@@ -149,6 +158,19 @@ function tasks(r, index) {
       );
       if (index === 0)
         detail.append(el("p", prompts.tasks[item.pairs[0].id], "muted"));
+      if (
+        index === 0 &&
+        item.pairs[0].id === "positive-1" &&
+        r.settings.editor === "preserve-single-line-text-endings-v1"
+      ) {
+        detail.append(
+          el(
+            "p",
+            "The validator checks the entire help file, including the final newline. Both arms use the same plain-text editor.",
+            "muted",
+          ),
+        );
+      }
       const show = (p) =>
         box(
           "columns",
