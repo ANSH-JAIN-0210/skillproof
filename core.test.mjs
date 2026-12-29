@@ -192,3 +192,33 @@ test("routing can abstain or load exactly one selected skill", async () => {
     mock.mockRestore();
   }
 });
+test("declining a skill gives the editor the exact baseline context", async () => {
+  const mock = vi.spyOn(globalThis, "fetch");
+  const task = {
+    fixture: "ui-copy",
+    prompt: "Edit the help text",
+    checks: [],
+    expectedRoute: null,
+    id: "test",
+  };
+  const reply = (x) =>
+    Response.json({ message: { content: JSON.stringify(x) } });
+  try {
+    mock
+      .mockResolvedValueOnce(reply({ action: "finish" }))
+      .mockResolvedValueOnce(reply({ skill: "no_skill" }))
+      .mockResolvedValueOnce(reply({ action: "finish" }));
+    await trial(task, [], "local", false);
+    await trial(
+      task,
+      [{ id: "migration", description: "Migrate the API", body: "private" }],
+      "local",
+      false,
+    );
+    const request = (i) => JSON.parse(mock.mock.calls[i][1].body);
+    expect(request(2)).toEqual(request(0));
+    expect(request(1).messages[0].content).toContain("Migrate the API");
+  } finally {
+    mock.mockRestore();
+  }
+});

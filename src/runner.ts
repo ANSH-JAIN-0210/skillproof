@@ -230,17 +230,11 @@ export async function trial(
       role: "system",
       content:
         "Return one JSON object per turn. " +
-        (skills.length
-          ? "Use the selected skill instructions if provided. "
-          : "No skills are available. Work directly on the task. ") +
+        "Work directly on the task. Use skill instructions only when provided. " +
         (route
           ? 'Return {"action":"finish"} when no skill applies or selection is complete.'
           : 'Read the relevant file with {"action":"read_file","path":"<workspace path>"}, then use {"action":"write_file","path":"<workspace path>","content":"<complete replacement>"}. End with {"action":"finish"}. Workspace: ' +
-            Object.keys(files)) +
-        " Inventory: " +
-        JSON.stringify(
-          skills.map(({ id, description }) => ({ id, description })),
-        ),
+            Object.keys(files)),
     },
     { role: "user", content: c.prompt },
   ];
@@ -335,6 +329,8 @@ export async function trial(
           if (route) return result((selected[0] ?? null) === c.expectedRoute);
           continue;
         }
+        if (x.action === "select_skill")
+          return result(false, "unknown-selection");
         a = action.parse(
           x.action === "finish"
             ? { action: x.action }
