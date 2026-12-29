@@ -199,7 +199,7 @@ export function selectionFormat(skills: Skill[]) {
   return {
     type: "object",
     properties: {
-      skill: { type: "string", enum: ["", ...skills.map((s) => s.id)] },
+      skill: { type: "string", enum: ["no_skill", ...skills.map((s) => s.id)] },
     },
     required: ["skill"],
     additionalProperties: false,
@@ -254,7 +254,7 @@ export async function trial(
             {
               role: "system",
               content:
-                'Choose the single skill whose description matches the requested work. Return {"skill":"exact id"} for a match or {"skill":""} when none applies. Match the requested action, not just a shared word. Available skills: ' +
+                'Decide whether a listed skill directly covers the requested operation. Default to {"skill":"no_skill"} for unrelated tasks, explanations, or a different operation on the same subject. Only choose a skill when the request calls for its specific procedure. Return {"skill":"exact id"} for a direct match. Available skills: ' +
                 JSON.stringify(
                   skills.map(({ id, description }) => ({ id, description })),
                 ),
@@ -311,7 +311,8 @@ export async function trial(
         if (choosing) {
           const choice = z.strictObject({ skill: z.string() }).parse(x).skill;
           const match = skills.find((s) => s.id === choice);
-          if (choice && !match) return result(false, "unknown-selection");
+          if (choice !== "no_skill" && !match)
+            return result(false, "unknown-selection");
           if (match) {
             selected.push(match.id);
             events.push("select_skill");

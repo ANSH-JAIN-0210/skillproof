@@ -161,7 +161,7 @@ test("routing can abstain or load exactly one selected skill", async () => {
   };
   const mock = vi.spyOn(globalThis, "fetch");
   try {
-    for (const choice of ["", "migration"]) {
+    for (const choice of ["no_skill", "migration"]) {
       mock.mockResolvedValueOnce(
         Response.json({
           message: { content: JSON.stringify({ skill: choice }) },
@@ -180,10 +180,13 @@ test("routing can abstain or load exactly one selected skill", async () => {
         true,
       );
       const request = JSON.parse(mock.mock.calls.at(-1)[1].body);
-      expect(request.format.properties.skill.enum).toEqual(["", "migration"]);
+      expect(request.format.properties.skill.enum).toEqual([
+        "no_skill",
+        "migration",
+      ]);
       expect(JSON.stringify(request.messages)).not.toContain(skill.body);
-      expect(result.selected).toEqual(choice ? [choice] : []);
-      expect(result.pass).toBe(!!choice);
+      expect(result.selected).toEqual(choice === "no_skill" ? [] : [choice]);
+      expect(result.pass).toBe(choice !== "no_skill");
     }
   } finally {
     mock.mockRestore();
