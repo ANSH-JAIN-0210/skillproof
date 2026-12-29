@@ -1,6 +1,14 @@
 import { z } from "zod";
 import { inventory, loadSkill, yaml } from "./inspect.js";
-import { suite, doctor, trial, fixtures, image, type Trial } from "./runner.js";
+import {
+  suite,
+  doctor,
+  trial,
+  fixtures,
+  image,
+  routingPolicy,
+  type Trial,
+} from "./runner.js";
 import { read, envelope, hash, Invalid } from "./common.js";
 import { publicReport } from "./public.js";
 import { reportSchema } from "./report.js";
@@ -153,6 +161,7 @@ export async function evaluateSuite(o: Opt) {
     turns: 12,
     seconds: 120,
     contextTokens: 4096,
+    routingPolicy,
     editor: "preserve-single-line-text-endings-v1",
     workerImage: image,
     fixtureDigest: hash(JSON.stringify(fixtures)),

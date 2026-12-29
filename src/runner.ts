@@ -195,6 +195,20 @@ export function actionFormat(
     additionalProperties: false,
   };
 }
+export const routingPolicy = "intent-and-target-v2";
+export function selectionPrompt(skills: Skill[]) {
+  const inventory = skills
+    .map(({ id, description }) => id + " — " + description)
+    .join("\n");
+  return [
+    "Select one skill by the intended result of the request.",
+    "Match both the operation and the object being changed. Interpret synonyms and implied intent. A request for an accessible description of a picture means image alt text. Adding a measurement suffix to a value means labeling its unit.",
+    "Check the requested operation carefully. Counting records is different from editing their labels. Calculating a duration is different from changing a comparison boundary. A shared topic alone is insufficient.",
+    "If a skill would produce the requested result, return its exact id. Otherwise return no_skill. Return one JSON object with the key skill.",
+    "Available skills:",
+    inventory,
+  ].join("\n");
+}
 export function selectionFormat(skills: Skill[]) {
   return {
     type: "object",
@@ -267,11 +281,7 @@ export async function trial(
         ? [
             {
               role: "system",
-              content:
-                'Decide whether a listed skill directly covers the requested operation. Default to {"skill":"no_skill"} for unrelated tasks, explanations, or a different operation on the same subject. Only choose a skill when the request calls for its specific procedure. Return {"skill":"exact id"} for a direct match. Available skills: ' +
-                JSON.stringify(
-                  skills.map(({ id, description }) => ({ id, description })),
-                ),
+              content: selectionPrompt(skills),
             },
             { role: "user", content: c.prompt },
           ]

@@ -267,3 +267,14 @@ test("plain text edits preserve the exact original line terminator", () => {
   expect(textEdit("src/file.js", "old\n", "new")).toBe("new");
   expect(textEdit("src/help.txt", input, "Renew subscripton")).toBe(input);
 });
+import { selectionPrompt } from "./dist/runner.js";
+test("routing sees descriptions, not hidden instructions or expected labels", () => {
+  const skills = [
+    { id: "records", description: "Count rows", body: "private instructions" },
+  ];
+  const p = selectionPrompt(skills);
+  expect(p).toContain("records — Count rows");
+  expect(p).not.toContain(skills[0].body);
+  expect(p).not.toContain("expectedRoute");
+  expect(p).toContain("no_skill");
+});
