@@ -167,6 +167,34 @@ export type Trial = {
   tokens: number | null;
   error?: string;
 };
+export function actionFormat(
+  skills: Skill[],
+  selected: string[],
+  files: Record<string, string>,
+  route: boolean,
+) {
+  const ids = skills.map((s) => s.id).filter((id) => !selected.includes(id));
+  const choices = [
+    "finish",
+    ...(!route ? ["read_file", "write_file"] : []),
+    ...(ids.length ? ["select_skill"] : []),
+  ];
+  return {
+    type: "object",
+    properties: {
+      action: { type: "string", enum: choices },
+      ...(ids.length ? { id: { type: "string", enum: ids } } : {}),
+      ...(!route
+        ? {
+            path: { type: "string", enum: Object.keys(files) },
+            content: { type: "string" },
+          }
+        : {}),
+    },
+    required: ["action"],
+    additionalProperties: false,
+  };
+}
 export async function trial(
   c: Case,
   skills: Skill[],
@@ -191,10 +219,13 @@ export async function trial(
     {
       role: "system",
       content:
-        'Return one JSON action each turn. Before editing, select a relevant skill by exact inventory id if available. Never select it twice. Actions: {"action":"select_skill","id":"name"}, {"action":"read_file","path":"src/name.js"}, {"action":"write_file","path":"src/name.js","content":"complete replacement"}, {"action":"finish"}. ' +
+        "Return one JSON object per turn. " +
+        (skills.length
+          ? 'Choose a skill only if its description matches the task. Use {"action":"select_skill","id":"<exact inventory id>"} once per relevant skill. Otherwise proceed without a skill. '
+          : "No skills are available. Work directly on the task. ") +
         (route
-          ? "Only select_skill or finish. Finish when done selecting."
-          : "Use read_file and write_file to edit then finish. Workspace: " +
+          ? 'Return {"action":"finish"} when no skill applies or selection is complete.'
+          : 'Read the relevant file with {"action":"read_file","path":"<workspace path>"}, then use {"action":"write_file","path":"<workspace path>","content":"<complete replacement>"}. End with {"action":"finish"}. Workspace: ' +
             Object.keys(files)) +
         " Inventory: " +
         JSON.stringify(
@@ -216,22 +247,7 @@ export async function trial(
           model,
           stream: false,
           messages,
-          format: {
-            type: "object",
-            properties: {
-              action: {
-                type: "string",
-                enum: route
-                  ? ["select_skill", "finish"]
-                  : ["select_skill", "read_file", "write_file", "finish"],
-              },
-              id: { type: "string" },
-              path: { type: "string" },
-              content: { type: "string" },
-            },
-            required: ["action"],
-            additionalProperties: false,
-          },
+          format: actionFormat(skills, selected, files, route),
           options: {
             temperature: 0,
             seed: 42,
@@ -308,7 +324,8 @@ export async function trial(
       let reply = "";
       if (a.action === "select_skill") {
         const s = skills.find((x) => x.id === a.id);
-        if (!s) return result(false, "unknown-selection");
+        if (!s || selected.includes(a.id))
+          return result(false, "unknown-selection");
         selected.push(s.id);
         reply =
           s.body.slice(0, 12000) +
@@ -328,7 +345,11 @@ export async function trial(
       messages.push({
         role: "user",
         content:
-          a.action === "write_file" ? "File saved. Finish if complete." : reply,
+          a.action === "write_file"
+            ? "File saved. Finish if complete."
+            : a.action === "read_file"
+              ? "File contents:\n" + reply + "\nWrite the corrected file now."
+              : reply,
       });
     }
     return result(false, "budget");
