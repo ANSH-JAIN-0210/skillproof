@@ -10,7 +10,7 @@ Only built-in task fixtures are supported. Keep the model endpoint private. Untr
 
 The first live run exposed an invalid baseline action. The empty inventory now removes skill selection. The [first rerun](https://github.com/ANSH-JAIN-0210/skillproof/actions/runs/52425526978) had six valid pairs with four retained passes, two persistent failures and zero unavailable selections. Its selection check failed because the model skipped the candidate on all six tasks.
 
-The updated runner makes a separate, explicit choice from the available skill IDs or an empty selection before editing. The selected body is loaded only after that choice. Both arms use the same model and fixture restrictions. The 50-prompt benchmark runs separately from task evaluation. Local pnpm test and pnpm lint exited 0. The public demo uses replay data.
+The updated runner makes a separate, explicit choice from the available skill IDs or an empty selection before editing. The selected body is loaded only after that choice. Both arms use the same model and fixture restrictions. The 50-prompt benchmark runs separately from task evaluation. Local pnpm test and pnpm lint exited 0. The public explorer supports a separate replay view.
 
 ### Live evidence
 
@@ -28,7 +28,7 @@ To reproduce, run `pnpm test`, `pnpm test:pack`, then `node dist/cli.js evaluate
 
 [Paired tasks](docs/benchmarks/tasks.json) completed 18 pairs with 12 retained, 3 gains, 0 regressions, 3 persistent failures and 0 incomplete. Each repeat passed 4/6 without the skill and 5/6 with it. The renewal task improved each time. The spelling task failed in both arms every time. The average cost per pair increased by 149 tokens and about 10.3 seconds. There was no disagreement across repeats. The task job offered only the migration skill, so use the separate routing job for selection accuracy. The 18 comparisons represent six distinct tasks.
 
-The new report schema and summary utility were checked against the original CI artifacts. The public demo remains a simulation. The Store import was verified on a disposable catalog with matching original bytes and a one-byte change.
+The new report schema and summary utility were checked against the original CI artifacts. The public explorer opens on the measured task run and labels simulated results separately. The Store import was verified on a disposable catalog with matching original bytes and a one-byte change.
 
 ## Release and rollback
 

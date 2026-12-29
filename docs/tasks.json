@@ -1,0 +1,660 @@
+{
+  "schemaVersion": 1,
+  "toolVersion": "0.1.0",
+  "runId": "04116d92-eccd-4a81-9e4c-c25162dba818",
+  "timestamp": "2026-12-29T01:51:56.389Z",
+  "input": {
+    "suiteId": "tasks",
+    "suiteDigest": "3f2b367f97c9ad61975182d532d7d0534a597d5269d20c06ca4b2893482c181c",
+    "baseline": null,
+    "candidate": "133a1047d7c27bedf3607f7b692b940410cc3589f9b61e2a68033111ca023769"
+  },
+  "inputDigest": "435b875ac40d8af7c7675552d15c317779d523064277c7d82025efede7ba6a00",
+  "configurationDigest": "5c8a92ffc80b1b5d38a203e7e44b8140c5c0c84e008883e845226d8859929c04",
+  "mode": "skillproof-local",
+  "complete": true,
+  "diagnostics": [],
+  "settings": {
+    "repeat": 3,
+    "agent": "skillproof-local",
+    "model": "qwen2.5-coder:3b",
+    "modelDigest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+    "seed": 42,
+    "temperature": 0,
+    "turns": 12,
+    "seconds": 120,
+    "contextTokens": 4096,
+    "workerImage": "node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202",
+    "fixtureDigest": "f6a04022c5e0f84a358d233e0d2a66031fdbd021dbd9d1b022b9e8b2b43183fd",
+    "inventoryDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "runtime": "v24.24.0"
+  },
+  "tool": "SkillProof · skillproof-local",
+  "simulation": false,
+  "identity": {
+    "catalogId": "subscription-migration",
+    "sourceDigest": "133a1047d7c27bedf3607f7b692b940410cc3589f9b61e2a68033111ca023769",
+    "bundleDigest": "017998372e654621b2487e6e6a65c6ea254216e899cd0c28b140466d689c7194",
+    "version": "1.0.0"
+  },
+  "pairs": [
+    {
+      "id": "positive-0",
+      "baseline": {
+        "pass": false,
+        "selected": [],
+        "events": [
+          "read_file src/renewal.ts",
+          "write_file src/renewal.ts",
+          "finish"
+        ],
+        "ms": 18081,
+        "tokens": 486,
+        "error": "validator"
+      },
+      "candidate": {
+        "pass": true,
+        "selected": [
+          "subscription-migration"
+        ],
+        "events": [
+          "select_skill",
+          "read_file src/renewal.ts",
+          "write_file src/renewal.ts",
+          "finish"
+        ],
+        "ms": 24069,
+        "tokens": 826
+      },
+      "category": "gains"
+    },
+    {
+      "id": "positive-1",
+      "baseline": {
+        "pass": false,
+        "selected": [],
+        "events": [
+          "read_file src/help.txt",
+          "write_file src/help.txt",
+          "finish"
+        ],
+        "ms": 9836,
+        "tokens": 444,
+        "error": "validator"
+      },
+      "candidate": {
+        "pass": false,
+        "selected": [],
+        "events": [
+          "no_skill",
+          "read_file src/help.txt",
+          "write_file src/help.txt",
+          "finish"
+        ],
+        "ms": 20123,
+        "tokens": 556,
+        "error": "validator"
+      },
+      "category": "persistent"
+    },
+    {
+      "id": "positive-2",
+      "baseline": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "read_file src/date.js",
+          "write_file src/date.js",
+          "finish"
+        ],
+        "ms": 9525,
+        "tokens": 459
+      },
+      "candidate": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "no_skill",
+          "read_file src/date.js",
+          "write_file src/date.js",
+          "finish"
+        ],
+        "ms": 19038,
+        "tokens": 571
+      },
+      "category": "retained"
+    },
+    {
+      "id": "positive-3",
+      "baseline": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "read_file src/data.json",
+          "write_file src/data.json",
+          "finish"
+        ],
+        "ms": 8379,
+        "tokens": 453
+      },
+      "candidate": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "no_skill",
+          "read_file src/data.json",
+          "write_file src/data.json",
+          "finish"
+        ],
+        "ms": 18388,
+        "tokens": 564
+      },
+      "category": "retained"
+    },
+    {
+      "id": "positive-4",
+      "baseline": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "read_file src/sum.js",
+          "write_file src/sum.js",
+          "finish"
+        ],
+        "ms": 12371,
+        "tokens": 476
+      },
+      "candidate": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "no_skill",
+          "read_file src/sum.js",
+          "write_file src/sum.js",
+          "finish"
+        ],
+        "ms": 21818,
+        "tokens": 586
+      },
+      "category": "retained"
+    },
+    {
+      "id": "positive-5",
+      "baseline": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "write_file src/title.txt",
+          "finish"
+        ],
+        "ms": 3839,
+        "tokens": 240
+      },
+      "candidate": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "no_skill",
+          "write_file src/title.txt",
+          "finish"
+        ],
+        "ms": 14105,
+        "tokens": 349
+      },
+      "category": "retained"
+    },
+    {
+      "id": "positive-0",
+      "baseline": {
+        "pass": false,
+        "selected": [],
+        "events": [
+          "read_file src/renewal.ts",
+          "write_file src/renewal.ts",
+          "finish"
+        ],
+        "ms": 8398,
+        "tokens": 486,
+        "error": "validator"
+      },
+      "candidate": {
+        "pass": true,
+        "selected": [
+          "subscription-migration"
+        ],
+        "events": [
+          "select_skill",
+          "read_file src/renewal.ts",
+          "write_file src/renewal.ts",
+          "finish"
+        ],
+        "ms": 23995,
+        "tokens": 826
+      },
+      "category": "gains"
+    },
+    {
+      "id": "positive-1",
+      "baseline": {
+        "pass": false,
+        "selected": [],
+        "events": [
+          "read_file src/help.txt",
+          "write_file src/help.txt",
+          "finish"
+        ],
+        "ms": 10436,
+        "tokens": 444,
+        "error": "validator"
+      },
+      "candidate": {
+        "pass": false,
+        "selected": [],
+        "events": [
+          "no_skill",
+          "read_file src/help.txt",
+          "write_file src/help.txt",
+          "finish"
+        ],
+        "ms": 19797,
+        "tokens": 556,
+        "error": "validator"
+      },
+      "category": "persistent"
+    },
+    {
+      "id": "positive-2",
+      "baseline": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "read_file src/date.js",
+          "write_file src/date.js",
+          "finish"
+        ],
+        "ms": 8429,
+        "tokens": 459
+      },
+      "candidate": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "no_skill",
+          "read_file src/date.js",
+          "write_file src/date.js",
+          "finish"
+        ],
+        "ms": 19218,
+        "tokens": 571
+      },
+      "category": "retained"
+    },
+    {
+      "id": "positive-3",
+      "baseline": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "read_file src/data.json",
+          "write_file src/data.json",
+          "finish"
+        ],
+        "ms": 9085,
+        "tokens": 453
+      },
+      "candidate": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "no_skill",
+          "read_file src/data.json",
+          "write_file src/data.json",
+          "finish"
+        ],
+        "ms": 18331,
+        "tokens": 564
+      },
+      "category": "retained"
+    },
+    {
+      "id": "positive-4",
+      "baseline": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "read_file src/sum.js",
+          "write_file src/sum.js",
+          "finish"
+        ],
+        "ms": 11309,
+        "tokens": 476
+      },
+      "candidate": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "no_skill",
+          "read_file src/sum.js",
+          "write_file src/sum.js",
+          "finish"
+        ],
+        "ms": 22055,
+        "tokens": 586
+      },
+      "category": "retained"
+    },
+    {
+      "id": "positive-5",
+      "baseline": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "write_file src/title.txt",
+          "finish"
+        ],
+        "ms": 4710,
+        "tokens": 240
+      },
+      "candidate": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "no_skill",
+          "write_file src/title.txt",
+          "finish"
+        ],
+        "ms": 13988,
+        "tokens": 349
+      },
+      "category": "retained"
+    },
+    {
+      "id": "positive-0",
+      "baseline": {
+        "pass": false,
+        "selected": [],
+        "events": [
+          "read_file src/renewal.ts",
+          "write_file src/renewal.ts",
+          "finish"
+        ],
+        "ms": 9708,
+        "tokens": 486,
+        "error": "validator"
+      },
+      "candidate": {
+        "pass": true,
+        "selected": [
+          "subscription-migration"
+        ],
+        "events": [
+          "select_skill",
+          "read_file src/renewal.ts",
+          "write_file src/renewal.ts",
+          "finish"
+        ],
+        "ms": 23970,
+        "tokens": 826
+      },
+      "category": "gains"
+    },
+    {
+      "id": "positive-1",
+      "baseline": {
+        "pass": false,
+        "selected": [],
+        "events": [
+          "read_file src/help.txt",
+          "write_file src/help.txt",
+          "finish"
+        ],
+        "ms": 9535,
+        "tokens": 444,
+        "error": "validator"
+      },
+      "candidate": {
+        "pass": false,
+        "selected": [],
+        "events": [
+          "no_skill",
+          "read_file src/help.txt",
+          "write_file src/help.txt",
+          "finish"
+        ],
+        "ms": 19932,
+        "tokens": 556,
+        "error": "validator"
+      },
+      "category": "persistent"
+    },
+    {
+      "id": "positive-2",
+      "baseline": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "read_file src/date.js",
+          "write_file src/date.js",
+          "finish"
+        ],
+        "ms": 9359,
+        "tokens": 459
+      },
+      "candidate": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "no_skill",
+          "read_file src/date.js",
+          "write_file src/date.js",
+          "finish"
+        ],
+        "ms": 19181,
+        "tokens": 571
+      },
+      "category": "retained"
+    },
+    {
+      "id": "positive-3",
+      "baseline": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "read_file src/data.json",
+          "write_file src/data.json",
+          "finish"
+        ],
+        "ms": 8200,
+        "tokens": 453
+      },
+      "candidate": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "no_skill",
+          "read_file src/data.json",
+          "write_file src/data.json",
+          "finish"
+        ],
+        "ms": 18762,
+        "tokens": 564
+      },
+      "category": "retained"
+    },
+    {
+      "id": "positive-4",
+      "baseline": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "read_file src/sum.js",
+          "write_file src/sum.js",
+          "finish"
+        ],
+        "ms": 12219,
+        "tokens": 476
+      },
+      "candidate": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "no_skill",
+          "read_file src/sum.js",
+          "write_file src/sum.js",
+          "finish"
+        ],
+        "ms": 22305,
+        "tokens": 586
+      },
+      "category": "retained"
+    },
+    {
+      "id": "positive-5",
+      "baseline": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "write_file src/title.txt",
+          "finish"
+        ],
+        "ms": 3829,
+        "tokens": 240
+      },
+      "candidate": {
+        "pass": true,
+        "selected": [],
+        "events": [
+          "no_skill",
+          "write_file src/title.txt",
+          "finish"
+        ],
+        "ms": 14103,
+        "tokens": 349
+      },
+      "category": "retained"
+    }
+  ],
+  "counts": {
+    "retained": 12,
+    "gains": 3,
+    "regressions": 0,
+    "persistent": 3,
+    "incomplete": 0,
+    "valid": 18
+  },
+  "disagreement": [],
+  "baseline": 66.66666666666667,
+  "candidate": 83.33333333333333,
+  "delta": 16.666666666666668,
+  "meanTokenDelta": 149,
+  "meanMsDelta": 10329.444444444445,
+  "routing": {
+    "correct": 3,
+    "unknown": 0,
+    "wrong": 0,
+    "missed": 15,
+    "falseActivations": 0,
+    "extra": 0,
+    "total": 18,
+    "accuracy": 0.16666666666666666,
+    "wrongRate": 0
+  },
+  "observations": [
+    {
+      "id": "positive-0",
+      "expected": "subscription-migration",
+      "selected": [
+        "subscription-migration"
+      ]
+    },
+    {
+      "id": "positive-1",
+      "expected": "ui-copy",
+      "selected": []
+    },
+    {
+      "id": "positive-2",
+      "expected": "date-boundary",
+      "selected": []
+    },
+    {
+      "id": "positive-3",
+      "expected": "json-sort",
+      "selected": []
+    },
+    {
+      "id": "positive-4",
+      "expected": "sum-repair",
+      "selected": []
+    },
+    {
+      "id": "positive-5",
+      "expected": "title-edit",
+      "selected": []
+    },
+    {
+      "id": "positive-0",
+      "expected": "subscription-migration",
+      "selected": [
+        "subscription-migration"
+      ]
+    },
+    {
+      "id": "positive-1",
+      "expected": "ui-copy",
+      "selected": []
+    },
+    {
+      "id": "positive-2",
+      "expected": "date-boundary",
+      "selected": []
+    },
+    {
+      "id": "positive-3",
+      "expected": "json-sort",
+      "selected": []
+    },
+    {
+      "id": "positive-4",
+      "expected": "sum-repair",
+      "selected": []
+    },
+    {
+      "id": "positive-5",
+      "expected": "title-edit",
+      "selected": []
+    },
+    {
+      "id": "positive-0",
+      "expected": "subscription-migration",
+      "selected": [
+        "subscription-migration"
+      ]
+    },
+    {
+      "id": "positive-1",
+      "expected": "ui-copy",
+      "selected": []
+    },
+    {
+      "id": "positive-2",
+      "expected": "date-boundary",
+      "selected": []
+    },
+    {
+      "id": "positive-3",
+      "expected": "json-sort",
+      "selected": []
+    },
+    {
+      "id": "positive-4",
+      "expected": "sum-repair",
+      "selected": []
+    },
+    {
+      "id": "positive-5",
+      "expected": "title-edit",
+      "selected": []
+    }
+  ]
+}

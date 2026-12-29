@@ -5,6 +5,8 @@ Inspect a skill before installation, then test whether it helps or breaks existi
 **Developer preview · Node 24 · pnpm 11.25.0**  
 [Interactive example](https://ansh-jain-0210.github.io/skillproof/) · [Schemas](schemas/) · [Verification and limits](IMPLEMENTATION_STATUS.md)
 
+The explorer opens on the three-repeat evaluation. Switch to Routing for all 50 prompts or Simulation for the replay example. Use Open JSON to inspect a local evaluation, routing or inventory report without uploading it.
+
 ## Try it locally
 
 ```sh

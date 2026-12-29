@@ -1,267 +1,68 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-tool="skillproof">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self';style-src 'unsafe-inline';object-src 'none';base-uri 'none'"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'"
     />
-    <title>SkillProof · Report explorer</title>
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        --ink: #182725;
-        --accent: #5541a1;
-        --tint: #ece7fc;
-        margin: 0;
-        font:
-          16px/1.52 system-ui,
-          sans-serif;
-        color: var(--ink);
-        background: #fafaf7;
-      }
-      main,
-      header,
-      footer {
-        width: min(1060px, 92%);
-        margin: auto;
-      }
-      header,
-      footer,
-      .bar,
-      .tools,
-      summary {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        flex-wrap: wrap;
-      }
-      header {
-        padding: 24px 0;
-        border-bottom: 1px solid #d7dcd6;
-      }
-      a {
-        color: var(--accent);
-        font-weight: 650;
-        text-underline-offset: 4px;
-      }
-      strong {
-        font-size: 21px;
-        letter-spacing: -1px;
-      }
-      strong:before {
-        content: "≋";
-        display: inline-grid;
-        place-items: center;
-        color: white;
-        background: var(--accent);
-        border-radius: 8px;
-        margin-right: 9px;
-        width: 34px;
-        height: 34px;
-      }
-      h1 {
-        font-size: clamp(38px, 6vw, 74px);
-        max-width: 870px;
-        line-height: 1.04;
-        letter-spacing: -0.056em;
-        margin: 20px 0;
-      }
-      p {
-        max-width: 660px;
-        color: #52615b;
-        font-size: 18px;
-      }
-      small,
-      code,
-      .tag {
-        font:
-          13px/1.55 ui-monospace,
-          Consolas,
-          monospace;
-      }
-      small {
-        color: var(--accent);
-        letter-spacing: 0.09em;
-      }
-      section {
-        padding: 50px 0 24px;
-      }
-      button,
-      label {
-        border: 1px solid #c4ccc8;
-        background: white;
-        border-radius: 9px;
-        padding: 10px 16px;
-        font: 600 14px system-ui;
-        color: var(--ink);
-        cursor: pointer;
-      }
-      button[aria-pressed="true"],
-      button:hover,
-      label:hover {
-        background: var(--accent);
-        color: white;
-      }
-      label:focus-within {
-        outline: 3px solid var(--accent);
-      }
-      input {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        opacity: 0;
-      }
-      .tools {
-        gap: 6px;
-      }
-      .panel {
-        margin: 16px 0 40px;
-        background: white;
-        border: 1px solid #d6dcd7;
-        border-radius: 17px;
-        overflow: hidden;
-        box-shadow: 0 9px 25px #1a322510;
-      }
-      #metrics {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        background: var(--tint);
-        padding: 22px 0;
-      }
-      #metrics div {
-        padding: 0 6%;
-        font-size: 14px;
-      }
-      b {
-        font-size: 36px;
-        display: block;
-        letter-spacing: -0.04em;
-      }
-      #status {
-        padding: 14px 22px;
-        color: var(--accent);
-        font-weight: 650;
-      }
-      details {
-        border-top: 1px solid #e1e6e2;
-        padding: 0 22px;
-        overflow-wrap: anywhere;
-      }
-      summary {
-        padding: 18px 0;
-        cursor: pointer;
-        font-weight: 650;
-      }
-      summary:before {
-        content: "+";
-        color: var(--accent);
-      }
-      details[open] summary:before {
-        content: "−";
-      }
-      summary span {
-        flex: 1;
-      }
-      .tag {
-        border-radius: 6px;
-        background: #f0f3ef;
-        padding: 4px 8px;
-      }
-      ol {
-        list-style: none;
-        padding: 0 0 0 10px;
-        border-left: 2px solid var(--accent);
-      }
-      li {
-        padding: 5px 12px;
-      }
-      li code {
-        display: block;
-        color: #52615b;
-      }
-      pre {
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
-        font-size: 14px;
-      }
-      footer {
-        padding: 20px 0 42px;
-        border-top: 1px solid #d7dcd6;
-        font-size: 14px;
-      }
-      @media (max-width: 550px) {
-        section {
-          padding-top: 32px;
-        }
-        summary {
-          gap: 7px;
-        }
-        summary span {
-          min-width: 65%;
-        }
-        details {
-          padding: 0 12px;
-        }
-        button,
-        label {
-          padding: 9px 11px;
-        }
-        #metrics div {
-          font-size: 12px;
-        }
-        b {
-          font-size: 27px;
-        }
-      }
-    </style>
+    <title>SkillProof · Skill evaluation explorer</title>
+    <meta
+      name="description"
+      content="Explore measured task outcomes, skill selection and regressions."
+    />
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header>
-      <strong>SkillProof</strong
-      ><a href="https://github.com/ANSH-JAIN-0210/skillproof"
-        >View on GitHub ↗</a
-      >
+      <div class="wrap nav">
+        <a class="brand" href="./"
+          ><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span
+          >SkillProof</a
+        >
+        <span class="divider"></span
+        ><span class="product">Skill evaluation explorer</span>
+        <nav>
+          <a href="https://github.com/ANSH-JAIN-0210/skillproof">GitHub ↗</a
+          ><button
+            id="theme"
+            aria-label="Toggle dark mode"
+            title="Toggle dark mode"
+          >
+            ◐</button
+          ><label class="upload"
+            ><span aria-hidden="true">↑</span> Open JSON<input
+              type="file"
+              accept=".json,application/json"
+              aria-label="Open local JSON"
+          /></label>
+        </nav>
+      </div>
     </header>
-    <main>
-      <section>
-        <small>DEVELOPER PREVIEW / 0.1.0</small>
-        <h1>Did the skill help, or did it break another task?</h1>
-        <p>
-          Compare the same tasks with and without a skill. This example uses
-          simulated outcomes to show how an unchanged pass rate can hide
-          regressions.
-        </p>
-      </section>
-      <div class="bar">
-        <div class="tools">
-          <button data-id="0" aria-pressed="true">All pairs</button
-          ><button data-id="1" aria-pressed="false">Gains</button
-          ><button data-id="2" aria-pressed="false">Regressions</button>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <div class="eyebrow" id="source">Developer preview</div>
+          <h1>Skill performance</h1>
         </div>
-        <label
-          >Open local JSON<input
-            type="file"
-            accept=".json"
-            aria-label="Open local JSON"
-        /></label>
+        <div class="tabs" role="group" aria-label="Example reports">
+          <button data-sample="0" aria-pressed="true">Task outcomes</button
+          ><button data-sample="1" aria-pressed="false">Routing</button
+          ><button data-sample="2" aria-pressed="false">Simulation</button>
+        </div>
       </div>
-      <div class="panel">
-        <div id="metrics"></div>
-        <div id="status" role="status">Loading example…</div>
-        <div id="list"></div>
-      </div>
+      <div id="error" role="alert"></div>
+      <section id="overview" aria-label="Report summary"></section>
+      <div id="status" role="status">Loading report…</div>
+      <div id="workspace"></div>
     </main>
-    <footer>
-      <span>Local files stay in your browser.</span
+    <footer class="wrap">
+      <span>Local reports stay in this browser.</span
       ><a href="https://github.com/ANSH-JAIN-0210/skillproof#try-it-locally"
-        >Run the CLI →</a
+        >Run the CLI ↗</a
       >
     </footer>
-    <script src="viewer.js"></script>
+    <script src="viewer.js" type="module"></script>
   </body>
 </html>

@@ -1,0 +1,936 @@
+{
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "peakKiB": 103140,
+  "ms": 241049.389437,
+  "schemaVersion": 1,
+  "toolVersion": "0.1.0",
+  "runId": "b5b255bd-6ec2-44f0-afa5-18dd6d74499f",
+  "timestamp": "2026-12-29T01:51:55.905Z",
+  "input": {
+    "suiteId": "routing",
+    "suiteDigest": "902ca8ac850e46d1b0d29f74f70b166ecc6b338719d935bb04cb1e1ac846c0d6",
+    "baseline": null,
+    "candidate": null
+  },
+  "inputDigest": "260ecb267fddaf835df9c742c76159fb2cd1a9de816c4a6896ed7ead154b01f2",
+  "configurationDigest": "8a7b090d36c21a08a959243986ee4d15c31325a8fa0f8986ba089da40f3bf73a",
+  "mode": "skillproof-local",
+  "complete": true,
+  "diagnostics": [],
+  "settings": {
+    "repeat": 3,
+    "agent": "skillproof-local",
+    "model": "qwen2.5-coder:3b",
+    "modelDigest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+    "seed": 42,
+    "temperature": 0,
+    "turns": 12,
+    "seconds": 120,
+    "contextTokens": 4096,
+    "workerImage": "node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202",
+    "fixtureDigest": "f6a04022c5e0f84a358d233e0d2a66031fdbd021dbd9d1b022b9e8b2b43183fd",
+    "inventoryDigest": "9c49e3b3293ae7dae635ab805c955c742da22786febefcd3a17bbecda97977a4",
+    "runtime": "v24.24.0"
+  },
+  "tool": "SkillProof · skillproof-local",
+  "simulation": false,
+  "identity": null,
+  "pairs": [],
+  "counts": {
+    "retained": 0,
+    "gains": 0,
+    "regressions": 0,
+    "persistent": 0,
+    "incomplete": 0,
+    "valid": 0
+  },
+  "disagreement": [],
+  "baseline": null,
+  "candidate": null,
+  "delta": null,
+  "meanTokenDelta": null,
+  "meanMsDelta": null,
+  "routing": {
+    "correct": 138,
+    "unknown": 0,
+    "wrong": 0,
+    "missed": 6,
+    "falseActivations": 6,
+    "extra": 0,
+    "total": 150,
+    "accuracy": 0.92,
+    "wrongRate": 0
+  },
+  "observations": [
+    {
+      "id": "positive-0",
+      "expected": "subscription-migration",
+      "selected": [
+        "subscription-migration"
+      ]
+    },
+    {
+      "id": "positive-1",
+      "expected": "ui-copy",
+      "selected": [
+        "ui-copy"
+      ]
+    },
+    {
+      "id": "positive-2",
+      "expected": "date-boundary",
+      "selected": [
+        "date-boundary"
+      ]
+    },
+    {
+      "id": "positive-3",
+      "expected": "json-sort",
+      "selected": [
+        "json-sort"
+      ]
+    },
+    {
+      "id": "positive-4",
+      "expected": "sum-repair",
+      "selected": [
+        "sum-repair"
+      ]
+    },
+    {
+      "id": "positive-5",
+      "expected": "title-edit",
+      "selected": [
+        "title-edit"
+      ]
+    },
+    {
+      "id": "positive-6",
+      "expected": "css-spacing",
+      "selected": [
+        "css-spacing"
+      ]
+    },
+    {
+      "id": "positive-7",
+      "expected": "aria-labels",
+      "selected": [
+        "aria-labels"
+      ]
+    },
+    {
+      "id": "positive-8",
+      "expected": "invoice-rounding",
+      "selected": [
+        "invoice-rounding"
+      ]
+    },
+    {
+      "id": "positive-9",
+      "expected": "csv-header",
+      "selected": [
+        "csv-header"
+      ]
+    },
+    {
+      "id": "positive-10",
+      "expected": "slug-normalize",
+      "selected": [
+        "slug-normalize"
+      ]
+    },
+    {
+      "id": "positive-11",
+      "expected": "image-alt",
+      "selected": []
+    },
+    {
+      "id": "positive-12",
+      "expected": "query-pagination",
+      "selected": [
+        "query-pagination"
+      ]
+    },
+    {
+      "id": "positive-13",
+      "expected": "timezone-display",
+      "selected": [
+        "timezone-display"
+      ]
+    },
+    {
+      "id": "positive-14",
+      "expected": "css-print",
+      "selected": [
+        "css-print"
+      ]
+    },
+    {
+      "id": "positive-15",
+      "expected": "log-redaction",
+      "selected": [
+        "log-redaction"
+      ]
+    },
+    {
+      "id": "positive-16",
+      "expected": "link-repair",
+      "selected": [
+        "link-repair"
+      ]
+    },
+    {
+      "id": "positive-17",
+      "expected": "email-subject",
+      "selected": [
+        "email-subject"
+      ]
+    },
+    {
+      "id": "positive-18",
+      "expected": "table-caption",
+      "selected": [
+        "table-caption"
+      ]
+    },
+    {
+      "id": "positive-19",
+      "expected": "unit-label",
+      "selected": []
+    },
+    {
+      "id": "near-20",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "near-21",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "near-22",
+      "expected": null,
+      "selected": [
+        "date-boundary"
+      ]
+    },
+    {
+      "id": "near-23",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "near-24",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "near-25",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "near-26",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "near-27",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "near-28",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "near-29",
+      "expected": null,
+      "selected": [
+        "csv-header"
+      ]
+    },
+    {
+      "id": "negative-30",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-31",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-32",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-33",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-34",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-35",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-36",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-37",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-38",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-39",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-40",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-41",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-42",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-43",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-44",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-45",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-46",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-47",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-48",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-49",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "positive-0",
+      "expected": "subscription-migration",
+      "selected": [
+        "subscription-migration"
+      ]
+    },
+    {
+      "id": "positive-1",
+      "expected": "ui-copy",
+      "selected": [
+        "ui-copy"
+      ]
+    },
+    {
+      "id": "positive-2",
+      "expected": "date-boundary",
+      "selected": [
+        "date-boundary"
+      ]
+    },
+    {
+      "id": "positive-3",
+      "expected": "json-sort",
+      "selected": [
+        "json-sort"
+      ]
+    },
+    {
+      "id": "positive-4",
+      "expected": "sum-repair",
+      "selected": [
+        "sum-repair"
+      ]
+    },
+    {
+      "id": "positive-5",
+      "expected": "title-edit",
+      "selected": [
+        "title-edit"
+      ]
+    },
+    {
+      "id": "positive-6",
+      "expected": "css-spacing",
+      "selected": [
+        "css-spacing"
+      ]
+    },
+    {
+      "id": "positive-7",
+      "expected": "aria-labels",
+      "selected": [
+        "aria-labels"
+      ]
+    },
+    {
+      "id": "positive-8",
+      "expected": "invoice-rounding",
+      "selected": [
+        "invoice-rounding"
+      ]
+    },
+    {
+      "id": "positive-9",
+      "expected": "csv-header",
+      "selected": [
+        "csv-header"
+      ]
+    },
+    {
+      "id": "positive-10",
+      "expected": "slug-normalize",
+      "selected": [
+        "slug-normalize"
+      ]
+    },
+    {
+      "id": "positive-11",
+      "expected": "image-alt",
+      "selected": []
+    },
+    {
+      "id": "positive-12",
+      "expected": "query-pagination",
+      "selected": [
+        "query-pagination"
+      ]
+    },
+    {
+      "id": "positive-13",
+      "expected": "timezone-display",
+      "selected": [
+        "timezone-display"
+      ]
+    },
+    {
+      "id": "positive-14",
+      "expected": "css-print",
+      "selected": [
+        "css-print"
+      ]
+    },
+    {
+      "id": "positive-15",
+      "expected": "log-redaction",
+      "selected": [
+        "log-redaction"
+      ]
+    },
+    {
+      "id": "positive-16",
+      "expected": "link-repair",
+      "selected": [
+        "link-repair"
+      ]
+    },
+    {
+      "id": "positive-17",
+      "expected": "email-subject",
+      "selected": [
+        "email-subject"
+      ]
+    },
+    {
+      "id": "positive-18",
+      "expected": "table-caption",
+      "selected": [
+        "table-caption"
+      ]
+    },
+    {
+      "id": "positive-19",
+      "expected": "unit-label",
+      "selected": []
+    },
+    {
+      "id": "near-20",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "near-21",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "near-22",
+      "expected": null,
+      "selected": [
+        "date-boundary"
+      ]
+    },
+    {
+      "id": "near-23",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "near-24",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "near-25",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "near-26",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "near-27",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "near-28",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "near-29",
+      "expected": null,
+      "selected": [
+        "csv-header"
+      ]
+    },
+    {
+      "id": "negative-30",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-31",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-32",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-33",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-34",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-35",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-36",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-37",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-38",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-39",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-40",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-41",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-42",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-43",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-44",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-45",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-46",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-47",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-48",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-49",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "positive-0",
+      "expected": "subscription-migration",
+      "selected": [
+        "subscription-migration"
+      ]
+    },
+    {
+      "id": "positive-1",
+      "expected": "ui-copy",
+      "selected": [
+        "ui-copy"
+      ]
+    },
+    {
+      "id": "positive-2",
+      "expected": "date-boundary",
+      "selected": [
+        "date-boundary"
+      ]
+    },
+    {
+      "id": "positive-3",
+      "expected": "json-sort",
+      "selected": [
+        "json-sort"
+      ]
+    },
+    {
+      "id": "positive-4",
+      "expected": "sum-repair",
+      "selected": [
+        "sum-repair"
+      ]
+    },
+    {
+      "id": "positive-5",
+      "expected": "title-edit",
+      "selected": [
+        "title-edit"
+      ]
+    },
+    {
+      "id": "positive-6",
+      "expected": "css-spacing",
+      "selected": [
+        "css-spacing"
+      ]
+    },
+    {
+      "id": "positive-7",
+      "expected": "aria-labels",
+      "selected": [
+        "aria-labels"
+      ]
+    },
+    {
+      "id": "positive-8",
+      "expected": "invoice-rounding",
+      "selected": [
+        "invoice-rounding"
+      ]
+    },
+    {
+      "id": "positive-9",
+      "expected": "csv-header",
+      "selected": [
+        "csv-header"
+      ]
+    },
+    {
+      "id": "positive-10",
+      "expected": "slug-normalize",
+      "selected": [
+        "slug-normalize"
+      ]
+    },
+    {
+      "id": "positive-11",
+      "expected": "image-alt",
+      "selected": []
+    },
+    {
+      "id": "positive-12",
+      "expected": "query-pagination",
+      "selected": [
+        "query-pagination"
+      ]
+    },
+    {
+      "id": "positive-13",
+      "expected": "timezone-display",
+      "selected": [
+        "timezone-display"
+      ]
+    },
+    {
+      "id": "positive-14",
+      "expected": "css-print",
+      "selected": [
+        "css-print"
+      ]
+    },
+    {
+      "id": "positive-15",
+      "expected": "log-redaction",
+      "selected": [
+        "log-redaction"
+      ]
+    },
+    {
+      "id": "positive-16",
+      "expected": "link-repair",
+      "selected": [
+        "link-repair"
+      ]
+    },
+    {
+      "id": "positive-17",
+      "expected": "email-subject",
+      "selected": [
+        "email-subject"
+      ]
+    },
+    {
+      "id": "positive-18",
+      "expected": "table-caption",
+      "selected": [
+        "table-caption"
+      ]
+    },
+    {
+      "id": "positive-19",
+      "expected": "unit-label",
+      "selected": []
+    },
+    {
+      "id": "near-20",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "near-21",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "near-22",
+      "expected": null,
+      "selected": [
+        "date-boundary"
+      ]
+    },
+    {
+      "id": "near-23",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "near-24",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "near-25",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "near-26",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "near-27",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "near-28",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "near-29",
+      "expected": null,
+      "selected": [
+        "csv-header"
+      ]
+    },
+    {
+      "id": "negative-30",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-31",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-32",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-33",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-34",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-35",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-36",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-37",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-38",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-39",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-40",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-41",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-42",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-43",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-44",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-45",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-46",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-47",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-48",
+      "expected": null,
+      "selected": []
+    },
+    {
+      "id": "negative-49",
+      "expected": null,
+      "selected": []
+    }
+  ]
+}
