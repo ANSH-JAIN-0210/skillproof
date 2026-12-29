@@ -153,6 +153,7 @@ export async function evaluateSuite(o: Opt) {
     turns: 12,
     seconds: 120,
     contextTokens: 4096,
+    editor: "preserve-single-line-text-endings-v1",
     workerImage: image,
     fixtureDigest: hash(JSON.stringify(fixtures)),
     inventoryDigest: hash(

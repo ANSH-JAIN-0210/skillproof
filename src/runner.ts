@@ -205,6 +205,26 @@ export function selectionFormat(skills: Skill[]) {
     additionalProperties: false,
   };
 }
+// Single-line plain text edits preserve the original file terminator.
+export function textEdit(path: string, original: string, replacement: string) {
+  if (
+    !path.endsWith(".txt") ||
+    !/^[^\r\n]*(?:\r\n|\n|\r)?$/.test(original) ||
+    !/^[^\r\n]*(?:\r\n|\n|\r)?$/.test(replacement)
+  )
+    return replacement;
+  const ending = original.match(/(?:\r\n|\n|\r)$/)?.[0] ?? "";
+  return replacement.replace(/(?:\r\n|\n|\r)$/, "") + ending;
+}
+export function readMessage(path: string, content: string) {
+  if (!path.endsWith(".txt"))
+    return "File contents:\n" + content + "\nWrite the corrected file now.";
+  return (
+    "File contents as a JSON string: " +
+    JSON.stringify(content) +
+    "\nEdit only the requested text. Preserve all other characters, including punctuation and whitespace. Send the full corrected text as content. The editor preserves the original line ending."
+  );
+}
 export async function trial(
   c: Case,
   skills: Skill[],
@@ -384,7 +404,13 @@ export async function trial(
       } else if (route || !Object.hasOwn(files, a.path))
         return result(false, "forbidden-path");
       else {
-        if (a.action === "write_file") files[a.path] = a.content;
+        if (a.action === "write_file") {
+          const updated = textEdit(a.path, original[a.path], a.content);
+          if (Buffer.byteLength(updated) > 8192)
+            return result(false, "file-limit");
+          files[a.path] = updated;
+          if (updated !== a.content) events.push("preserved_line_ending");
+        }
         reply = isolated(
           files,
           "process.stdout.write(read(" + JSON.stringify(a.path) + "))",
@@ -397,7 +423,7 @@ export async function trial(
           a.action === "write_file"
             ? "File saved. Finish if complete."
             : a.action === "read_file"
-              ? "File contents:\n" + reply + "\nWrite the corrected file now."
+              ? readMessage(a.path, reply)
               : reply,
       });
     }

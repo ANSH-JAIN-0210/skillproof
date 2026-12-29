@@ -252,3 +252,18 @@ test("report validation rejects a broken routing denominator", async () => {
   report.routing.total++;
   expect(reportSchema.safeParse(report).success).toBe(false);
 });
+import { readMessage, textEdit, fixtures } from "./dist/runner.js";
+test("plain text edits preserve the exact original line terminator", () => {
+  const input = fixtures["ui-copy"]["src/help.txt"];
+  expect(readMessage("src/help.txt", input)).toContain(JSON.stringify(input));
+  expect(textEdit("src/help.txt", input, "Renew subscription")).toBe(
+    "Renew subscription\n",
+  );
+  expect(textEdit("src/help.txt", "one\r\n", "two\n")).toBe("two\r\n");
+  expect(textEdit("src/title.txt", "old", "new\n")).toBe("new");
+  expect(textEdit("src/title.txt", "old\n", "first\nsecond")).toBe(
+    "first\nsecond",
+  );
+  expect(textEdit("src/file.js", "old\n", "new")).toBe("new");
+  expect(textEdit("src/help.txt", input, "Renew subscripton")).toBe(input);
+});
