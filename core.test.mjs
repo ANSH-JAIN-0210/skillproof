@@ -278,7 +278,7 @@ test("routing sees descriptions, not hidden instructions or expected labels", ()
   expect(p).not.toContain("expectedRoute");
   expect(p).toContain("no_skill");
 });
-test("review can reject a proposal without exposing its body", async () => {
+test("incompatible operations block a proposal without exposing its body", async () => {
   const mock = vi.spyOn(globalThis, "fetch");
   const skills = [
     { id: "one", description: "Rename labels", body: "PRIVATE" },
@@ -287,9 +287,7 @@ test("review can reject a proposal without exposing its body", async () => {
   const reply = (skill) =>
     Response.json({ message: { content: JSON.stringify({ skill }) } });
   try {
-    mock
-      .mockResolvedValueOnce(reply("one"))
-      .mockResolvedValueOnce(reply("no_skill"));
+    mock.mockResolvedValueOnce(reply("one"));
     const r = await trial(
       {
         id: "case",
@@ -303,11 +301,45 @@ test("review can reject a proposal without exposing its body", async () => {
       true,
     );
     expect(r.selected).toEqual([]);
-    expect(r.events).toEqual(["review_skill", "no_skill"]);
-    const review = JSON.parse(mock.mock.calls[1][1].body);
-    expect(review.format.properties.skill.enum).toEqual(["no_skill", "one"]);
+    expect(r.events).toEqual(["operation_mismatch", "no_skill"]);
+    const review = JSON.parse(mock.mock.calls[0][1].body);
+    expect(review.format.properties.skill.enum).toEqual([
+      "no_skill",
+      "one",
+      "two",
+    ]);
     expect(JSON.stringify(review.messages)).not.toContain("PRIVATE");
   } finally {
     mock.mockRestore();
   }
+});
+import { resolveIntent } from "./dist/runner.js";
+test("intent resolution distinguishes accessibility and unit labels from adjacent work", () => {
+  const image = { id: "alt", description: "Write alt text for images" };
+  const units = { id: "units", description: "Label measurement units" };
+  const skills = [image, units];
+  expect(
+    resolveIntent("Write an accessible description for a photograph", skills),
+  ).toBe(image);
+  expect(resolveIntent("Append kilograms to the weight value", skills)).toBe(
+    units,
+  );
+  expect(
+    resolveIntent("Compress images for the website", skills),
+  ).toBeUndefined();
+  expect(
+    resolveIntent("Compute the length in feet", skills, units),
+  ).toBeUndefined();
+  expect(
+    resolveIntent("Count the rows", skills, {
+      id: "rows",
+      description: "Count rows",
+    }).id,
+  ).toBe("rows");
+  expect(
+    resolveIntent("Add an accessible description to a picture", [
+      image,
+      { ...image, id: "other" },
+    ]),
+  ).toBeUndefined();
 });
