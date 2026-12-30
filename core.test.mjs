@@ -343,3 +343,10 @@ test("intent resolution distinguishes accessibility and unit labels from adjacen
     ]),
   ).toBeUndefined();
 });
+test("a calculation noun inside a repair request does not veto a repair skill", () => {
+  const skill = { id: "add", description: "Repair addition of two numbers" };
+  expect(
+    resolveIntent("Make the sum function work with decimals", [skill], skill),
+  ).toBe(skill);
+  expect(resolveIntent("Calculate the total", [skill], skill)).toBe(skill);
+});

@@ -195,7 +195,7 @@ export function actionFormat(
     additionalProperties: false,
   };
 }
-export const routingPolicy = "intent-resolution-v4";
+export const routingPolicy = "intent-resolution-v5";
 export function selectionPrompt(skills: Skill[]) {
   const options = JSON.stringify(
     skills.map(({ id, description }) => ({ id, description })),
@@ -212,7 +212,7 @@ export function resolveIntent(
   skills: Skill[],
   proposed?: Skill,
 ) {
-  const text = prompt.toLowerCase();
+  const text = prompt.trim().toLowerCase();
   const measurement =
     /\b(?:met(?:re|er)s?|kilomet(?:re|er)s?|centimet(?:re|er)s?|feet|inches|miles|kilograms?|pounds?|lit(?:re|er)s?|degrees?|units?)\b/;
   const image =
@@ -220,11 +220,17 @@ export function resolveIntent(
   const accessibility =
     /\b(?:non[- ]?visual|blind|low vision|visually impaired|screen readers?|alt(?:ernative)? text|accessibility|accessible)\b/;
   const calculation =
-    /\b(?:count|calculate|compute|tally|measure|quantify|sum|how many|how long)\b/;
+    /^(?:please\s+)?(?:count|calculate|compute|tally|measure|quantify|sum|how many|how long)\b/;
   const edit =
     /\b(?:change|edit|fix|repair|update|rename|rewrite|label|add|modify|replace|format|adjust)\b/;
   if (calculation.test(text) && !edit.test(text)) {
-    if (proposed && !calculation.test(proposed.description.toLowerCase()))
+    if (
+      proposed &&
+      !calculation.test(proposed.description.toLowerCase()) &&
+      !/\b(?:addition|arithmetic|totals?|sums?|counts?|calculations?)\b/i.test(
+        proposed.description,
+      )
+    )
       return undefined;
     return proposed;
   }
