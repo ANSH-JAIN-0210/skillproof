@@ -19,7 +19,7 @@
       "candidate": 100,
       "delta": 16.666666666666668,
       "meanTokenDelta": 149.16666666666666,
-      "meanMsDelta": 6660.333333333333
+      "meanMsDelta": 8284
     },
     {
       "repeat": 2,
@@ -35,7 +35,7 @@
       "candidate": 100,
       "delta": 16.666666666666668,
       "meanTokenDelta": 149.16666666666666,
-      "meanMsDelta": 8406.5
+      "meanMsDelta": 9665.833333333334
     },
     {
       "repeat": 3,
@@ -51,7 +51,7 @@
       "candidate": 100,
       "delta": 16.666666666666668,
       "meanTokenDelta": 149.16666666666666,
-      "meanMsDelta": 8205.833333333334
+      "meanMsDelta": 9629.333333333334
     }
   ],
   "selectionDisagreement": [],

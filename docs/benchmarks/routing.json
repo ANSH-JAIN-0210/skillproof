@@ -7,51 +7,51 @@
   "runs": [
     {
       "repeat": 1,
-      "correct": 46,
+      "correct": 50,
       "unknown": 0,
       "wrong": 0,
-      "missed": 2,
-      "falseActivations": 2,
+      "missed": 0,
+      "falseActivations": 0,
       "extra": 0,
       "total": 50,
-      "accuracy": 0.92,
+      "accuracy": 1,
       "wrongRate": 0
     },
     {
       "repeat": 2,
-      "correct": 46,
+      "correct": 50,
       "unknown": 0,
       "wrong": 0,
-      "missed": 2,
-      "falseActivations": 2,
+      "missed": 0,
+      "falseActivations": 0,
       "extra": 0,
       "total": 50,
-      "accuracy": 0.92,
+      "accuracy": 1,
       "wrongRate": 0
     },
     {
       "repeat": 3,
-      "correct": 46,
+      "correct": 50,
       "unknown": 0,
       "wrong": 0,
-      "missed": 2,
-      "falseActivations": 2,
+      "missed": 0,
+      "falseActivations": 0,
       "extra": 0,
       "total": 50,
-      "accuracy": 0.92,
+      "accuracy": 1,
       "wrongRate": 0
     }
   ],
   "selectionDisagreement": [],
   "totals": {
-    "correct": 138,
+    "correct": 150,
     "unknown": 0,
     "wrong": 0,
-    "missed": 6,
-    "falseActivations": 6,
+    "missed": 0,
+    "falseActivations": 0,
     "extra": 0,
     "total": 150,
-    "accuracy": 0.92,
+    "accuracy": 1,
     "wrongRate": 0
   }
 }

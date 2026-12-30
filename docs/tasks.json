@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "toolVersion": "0.1.0",
-  "runId": "df3ed5c7-3ef9-4063-ab02-872b7c47befb",
-  "timestamp": "2026-12-29T15:46:48.609Z",
+  "runId": "2a9a598e-861f-413f-b287-e3e07209611f",
+  "timestamp": "2026-12-30T01:30:16.154Z",
   "input": {
     "suiteId": "tasks",
     "suiteDigest": "3f2b367f97c9ad61975182d532d7d0534a597d5269d20c06ca4b2893482c181c",
@@ -10,7 +10,7 @@
     "candidate": "133a1047d7c27bedf3607f7b692b940410cc3589f9b61e2a68033111ca023769"
   },
   "inputDigest": "435b875ac40d8af7c7675552d15c317779d523064277c7d82025efede7ba6a00",
-  "configurationDigest": "65e836ad35bc65c87e25a58905e9b42696eca6e183d14f25317e1f08578a949f",
+  "configurationDigest": "aeb9eeec8d2ff887a9b0fca413f1795e3554cec0cf51a1573216a8dc69c78d09",
   "mode": "skillproof-local",
   "complete": true,
   "diagnostics": [],
@@ -24,6 +24,7 @@
     "turns": 12,
     "seconds": 120,
     "contextTokens": 4096,
+    "routingPolicy": "intent-resolution-v5",
     "editor": "preserve-single-line-text-endings-v1",
     "workerImage": "node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202",
     "fixtureDigest": "f6a04022c5e0f84a358d233e0d2a66031fdbd021dbd9d1b022b9e8b2b43183fd",
@@ -49,7 +50,7 @@
           "write_file src/renewal.ts",
           "finish"
         ],
-        "ms": 17458,
+        "ms": 19618,
         "tokens": 486,
         "error": "validator"
       },
@@ -64,7 +65,7 @@
           "write_file src/renewal.ts",
           "finish"
         ],
-        "ms": 19198,
+        "ms": 25174,
         "tokens": 827
       },
       "category": "gains"
@@ -79,7 +80,7 @@
           "write_file src/help.txt",
           "finish"
         ],
-        "ms": 7307,
+        "ms": 11046,
         "tokens": 500
       },
       "candidate": {
@@ -91,7 +92,7 @@
           "write_file src/help.txt",
           "finish"
         ],
-        "ms": 15320,
+        "ms": 20224,
         "tokens": 612
       },
       "category": "retained"
@@ -106,7 +107,7 @@
           "write_file src/date.js",
           "finish"
         ],
-        "ms": 7638,
+        "ms": 11601,
         "tokens": 459
       },
       "candidate": {
@@ -118,7 +119,7 @@
           "write_file src/date.js",
           "finish"
         ],
-        "ms": 14825,
+        "ms": 20024,
         "tokens": 571
       },
       "category": "retained"
@@ -133,7 +134,7 @@
           "write_file src/data.json",
           "finish"
         ],
-        "ms": 6619,
+        "ms": 10371,
         "tokens": 453
       },
       "candidate": {
@@ -145,7 +146,7 @@
           "write_file src/data.json",
           "finish"
         ],
-        "ms": 14707,
+        "ms": 19571,
         "tokens": 564
       },
       "category": "retained"
@@ -160,7 +161,7 @@
           "write_file src/sum.js",
           "finish"
         ],
-        "ms": 10069,
+        "ms": 15236,
         "tokens": 476
       },
       "candidate": {
@@ -172,7 +173,7 @@
           "write_file src/sum.js",
           "finish"
         ],
-        "ms": 17188,
+        "ms": 23592,
         "tokens": 586
       },
       "category": "retained"
@@ -186,7 +187,7 @@
           "write_file src/title.txt",
           "finish"
         ],
-        "ms": 3144,
+        "ms": 4983,
         "tokens": 240
       },
       "candidate": {
@@ -197,7 +198,7 @@
           "write_file src/title.txt",
           "finish"
         ],
-        "ms": 10959,
+        "ms": 13974,
         "tokens": 349
       },
       "category": "retained"
@@ -212,7 +213,7 @@
           "write_file src/renewal.ts",
           "finish"
         ],
-        "ms": 6896,
+        "ms": 10826,
         "tokens": 486,
         "error": "validator"
       },
@@ -227,7 +228,7 @@
           "write_file src/renewal.ts",
           "finish"
         ],
-        "ms": 19183,
+        "ms": 25174,
         "tokens": 827
       },
       "category": "gains"
@@ -242,7 +243,7 @@
           "write_file src/help.txt",
           "finish"
         ],
-        "ms": 8218,
+        "ms": 11808,
         "tokens": 500
       },
       "candidate": {
@@ -254,7 +255,7 @@
           "write_file src/help.txt",
           "finish"
         ],
-        "ms": 15381,
+        "ms": 20312,
         "tokens": 612
       },
       "category": "retained"
@@ -269,7 +270,7 @@
           "write_file src/date.js",
           "finish"
         ],
-        "ms": 6883,
+        "ms": 10687,
         "tokens": 459
       },
       "candidate": {
@@ -281,7 +282,7 @@
           "write_file src/date.js",
           "finish"
         ],
-        "ms": 14770,
+        "ms": 19973,
         "tokens": 571
       },
       "category": "retained"
@@ -296,7 +297,7 @@
           "write_file src/data.json",
           "finish"
         ],
-        "ms": 7439,
+        "ms": 11209,
         "tokens": 453
       },
       "candidate": {
@@ -308,7 +309,7 @@
           "write_file src/data.json",
           "finish"
         ],
-        "ms": 15087,
+        "ms": 19572,
         "tokens": 564
       },
       "category": "retained"
@@ -323,7 +324,7 @@
           "write_file src/sum.js",
           "finish"
         ],
-        "ms": 9232,
+        "ms": 14419,
         "tokens": 476
       },
       "candidate": {
@@ -335,7 +336,7 @@
           "write_file src/sum.js",
           "finish"
         ],
-        "ms": 17579,
+        "ms": 23563,
         "tokens": 586
       },
       "category": "retained"
@@ -349,7 +350,7 @@
           "write_file src/title.txt",
           "finish"
         ],
-        "ms": 3796,
+        "ms": 5702,
         "tokens": 240
       },
       "candidate": {
@@ -360,7 +361,7 @@
           "write_file src/title.txt",
           "finish"
         ],
-        "ms": 10903,
+        "ms": 14052,
         "tokens": 349
       },
       "category": "retained"
@@ -375,7 +376,7 @@
           "write_file src/renewal.ts",
           "finish"
         ],
-        "ms": 7975,
+        "ms": 12104,
         "tokens": 486,
         "error": "validator"
       },
@@ -390,7 +391,7 @@
           "write_file src/renewal.ts",
           "finish"
         ],
-        "ms": 19245,
+        "ms": 25290,
         "tokens": 827
       },
       "category": "gains"
@@ -405,7 +406,7 @@
           "write_file src/help.txt",
           "finish"
         ],
-        "ms": 7499,
+        "ms": 11030,
         "tokens": 500
       },
       "candidate": {
@@ -417,7 +418,7 @@
           "write_file src/help.txt",
           "finish"
         ],
-        "ms": 15749,
+        "ms": 20283,
         "tokens": 612
       },
       "category": "retained"
@@ -432,7 +433,7 @@
           "write_file src/date.js",
           "finish"
         ],
-        "ms": 7696,
+        "ms": 11643,
         "tokens": 459
       },
       "candidate": {
@@ -444,7 +445,7 @@
           "write_file src/date.js",
           "finish"
         ],
-        "ms": 14928,
+        "ms": 20097,
         "tokens": 571
       },
       "category": "retained"
@@ -459,7 +460,7 @@
           "write_file src/data.json",
           "finish"
         ],
-        "ms": 6571,
+        "ms": 10437,
         "tokens": 453
       },
       "candidate": {
@@ -471,7 +472,7 @@
           "write_file src/data.json",
           "finish"
         ],
-        "ms": 14653,
+        "ms": 19745,
         "tokens": 564
       },
       "category": "retained"
@@ -486,7 +487,7 @@
           "write_file src/sum.js",
           "finish"
         ],
-        "ms": 10494,
+        "ms": 15309,
         "tokens": 476
       },
       "candidate": {
@@ -498,7 +499,7 @@
           "write_file src/sum.js",
           "finish"
         ],
-        "ms": 17148,
+        "ms": 23734,
         "tokens": 586
       },
       "category": "retained"
@@ -512,7 +513,7 @@
           "write_file src/title.txt",
           "finish"
         ],
-        "ms": 3220,
+        "ms": 4981,
         "tokens": 240
       },
       "candidate": {
@@ -523,7 +524,7 @@
           "write_file src/title.txt",
           "finish"
         ],
-        "ms": 10967,
+        "ms": 14131,
         "tokens": 349
       },
       "category": "retained"
@@ -542,7 +543,7 @@
   "candidate": 100,
   "delta": 16.666666666666668,
   "meanTokenDelta": 149.16666666666666,
-  "meanMsDelta": 7757.555555555556,
+  "meanMsDelta": 9193.055555555555,
   "routing": {
     "correct": 3,
     "unknown": 0,

@@ -33,7 +33,7 @@ const pct = (x) =>
   x == null ? "—" : Number(x).toFixed(1).replace(/\.0$/, "") + "%";
 const source = [
   "View benchmark ↗",
-  "https://github.com/ANSH-JAIN-0210/skillproof/actions/runs/52555796706",
+  "https://github.com/ANSH-JAIN-0210/skillproof/actions/runs/52654835481",
 ];
 function bar(label, value) {
   const fill = box("fill" + (label === "Baseline" ? " other" : ""));
@@ -274,11 +274,13 @@ function routing(r, index) {
       metrics.total +
       " observed choices correct across " +
       groups.size +
-      " prompts.",
+      " prompts. " +
+      metrics.unknown +
+      " unknown.",
     figures([
       [metrics.missed, "Missed"],
       [metrics.falseActivations, "False activations"],
-      [metrics.unknown, "Unknown"],
+      [metrics.wrong, "Wrong skill"],
     ]),
   );
   status(

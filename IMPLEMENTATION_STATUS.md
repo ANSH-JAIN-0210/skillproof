@@ -2,7 +2,7 @@
 
 Local Windows verification with Node 24 and pnpm 11.25.0. `pnpm test` and `pnpm test:pack` exited 0. CI is tracked under Actions. No registry release.
 
-Fifteen tests cover scoring, equal-rate regressions, missing routing observations, offline inspection, restricted suites and replay rejection. Local embedding inference produced 384 dimensions. Windows Docker failed to start. Live checks require a working daemon plus Ollama. Do not use simulation counts as model results.
+Nineteen tests cover scoring, equal-rate regressions, missing routing observations, offline inspection, restricted suites and replay rejection. Local embedding inference produced 384 dimensions. Windows Docker failed to start. Live checks require a working daemon plus Ollama. Do not use simulation counts as model results.
 
 Only built-in task fixtures are supported. Keep the model endpoint private. Untrusted text can influence model choices. File actions are restricted to fixture paths and checks use disposable, non-root network-disabled containers. The host keeps a bounded in-memory file map. No host mounts or shell actions. This preview is for controlled fixtures, not adversarial code or certification. Review generated data before export. Only top-level skill folders are discovered in the selected inventory.
 
@@ -37,6 +37,12 @@ The [three-repeat rerun](https://github.com/ANSH-JAIN-0210/skillproof/actions/ru
 Both arms passed the spelling task on all three repeats. No write required the line-ending fallback. The baseline passed 15/18 and the candidate passed 18/18. All three gains came from the renewal task. There were 15 retained passes, zero regressions, zero persistent failures and zero incomplete pairs. The average difference was 149 tokens and 7.8 seconds per pair. Routing remained 138/150, with no variation between repeats. These are repeated runs of the same six tasks and 50 prompts.
 
 The public explorer now displays this run. Recalculate the summaries with `node summarize.mjs docs/routing.json docs/tasks.json`. The earlier figures above describe the original run. The [smoke test](https://github.com/ANSH-JAIN-0210/skillproof/actions/runs/52555776917) passed on Linux with Docker and Ollama. Windows and Linux CI, local tests, lint and clean package installation passed.
+
+## Routing revision
+
+The [three-repeat live run](https://github.com/ANSH-JAIN-0210/skillproof/actions/runs/52654835481) at 8028b87 matched 50/50 prompts on each repeat. The same inventory, model, prompts and labels were used. The router distinguishes requests for calculations from editing tasks and recognizes equivalent wording for accessible descriptions and measurement labels. A unique match can resolve an initial abstention. The four prior errors were the only decisions that changed. The 150 choices include repeated observations of 50 prompts used during development. The result does not estimate performance on new prompts.
+
+A broader prompt produced 102/150 and a separate review pass produced 99/150. The first intent filter reached 147/150 but rejected a repair request containing a calculation noun. Narrowing that filter restored the arithmetic repair selection. The final run had zero misses, false activations, wrong selections and unknowns. The separate paired suite retained 15 passes and gained three, with zero regressions and incomplete pairs. The baseline passed 15/18 and the candidate passed 18/18. All spelling checks passed. The candidate used an average of 149 more tokens and 9.2 more seconds per pair.
 
 ## Release and rollback
 
